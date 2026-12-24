@@ -2,21 +2,21 @@
 
 One small improvement per day. Each item is independent and worth a single commit.
 
+- [x] Snap the wheel to the nearest card after inertia ends
+- [x] Keep focus on the opened card’s matching wheel button after close
+- [x] Make the detail card animate from its arc position
+- [x] Return the detail card to the arc on close
+- [x] Pause inertia when a detail view opens
+- [x] Add a reduced-motion path that jumps instead of spinning
 - [ ] Add a visible “spin” affordance on the first card hover
-- [ ] Snap the wheel to the nearest card after inertia ends
 - [ ] Announce the front card name to screen readers after a spin
-- [ ] Keep focus on the opened card’s matching wheel button after close
 - [ ] Add Korean accessible names for cloned wheel cards
-- [ ] Make the detail card animate from its arc position
-- [ ] Return the detail card to the arc on close
 - [ ] Add a hash for the closed wheel state
-- [ ] Pause inertia when a detail view opens
 - [ ] Support Home and End to jump to the first and last project
 - [ ] Add a skip control that focuses the MSU card
 - [ ] Increase tap targets on the language toggle for phones
 - [ ] Tune wheel radius separately for short laptop screens
 - [ ] Keep the front-card label from covering the lowest visible card
-- [ ] Add a reduced-motion path that jumps instead of spinning
 - [ ] Self-host the three webfonts
 - [ ] Add a 32×32 PNG favicon fallback
 - [ ] Compress the social preview image
@@ -36,3 +36,5 @@ One small improvement per day. Each item is independent and worth a single commi
 - [ ] Show resume on the About card when `resumeUrl` is set
 - [ ] Turn on `MSU_SOURCE_LINK` only when the source repo is ready to share
 - [ ] Add a short credit line for the wheel in the page footer
+- [ ] Add a visible caption under each card illustration in the detail view
+- [ ] Remember the last language choice before first paint
