@@ -33,7 +33,7 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/styles.css?v=20261224p6" />
   </head>
   <body>
     <a class="skip-link" href="#project-list" data-i18n="skip">Skip to projects</a>
@@ -63,7 +63,7 @@
         <article class="plain-card" id="plain-msu">
           <h3>MSU Institute</h3>
           <p data-i18n="msuSummary">
-            Lead developer on a team project. I designed the MSU Institute platform and migrated it from WordPress to Next.js and Node.js. It serves active users.
+            A live learning platform for interpreter training. I led the team that designed it and migrated it from WordPress to a full-stack Next.js and Node.js architecture. It serves active users.
           </p>
         </article>
         <article class="plain-card" id="plain-flare">
@@ -123,60 +123,139 @@
 
     <template id="card-msu">
       <span class="face face-msu">
-        <span class="face-kicker" data-i18n="msuKicker">Featured · team project</span>
-        <span class="face-title">MSU Institute</span>
-        <span class="face-meta" data-i18n="msuMeta">Learning platform</span>
+        <img class="face-art" src="assets/cards/msu.svg" alt="" />
+        <span class="face-copy">
+          <span class="face-kicker" data-i18n="msuKicker">Featured · team project</span>
+          <span class="face-title">MSU Institute</span>
+          <span class="face-meta" data-i18n="msuMeta">Learning platform</span>
+        </span>
       </span>
     </template>
     <template id="card-flare">
       <span class="face face-flare">
-        <span class="face-kicker" data-i18n="flareKicker">Team · 2024</span>
-        <span class="face-title">Flare</span>
-        <span class="face-meta" data-i18n="flareMeta">Wildfire alerts</span>
+        <img class="face-art" src="assets/cards/flare.svg" alt="" />
+        <span class="face-copy">
+          <span class="face-kicker" data-i18n="flareKicker">Team · 2024</span>
+          <span class="face-title">Flare</span>
+          <span class="face-meta" data-i18n="flareMeta">Wildfire alerts</span>
+        </span>
       </span>
     </template>
     <template id="card-joom">
       <span class="face face-joom">
-        <span class="face-kicker">2025</span>
-        <span class="face-title">Joom</span>
-        <span class="face-meta" data-i18n="joomMeta">WebRTC calls</span>
+        <img class="face-art" src="assets/cards/joom.svg" alt="" />
+        <span class="face-copy">
+          <span class="face-kicker">2025</span>
+          <span class="face-title">Joom</span>
+          <span class="face-meta" data-i18n="joomMeta">WebRTC calls</span>
+        </span>
       </span>
     </template>
     <template id="card-bookmarq">
       <span class="face face-book">
-        <span class="face-kicker" data-i18n="bookKicker">Bookmarks</span>
-        <span class="face-title">bookmarq</span>
-        <span class="face-meta" data-i18n="bookMeta">Tags and privacy</span>
+        <img class="face-art" src="assets/cards/bookmarq.svg" alt="" />
+        <span class="face-copy">
+          <span class="face-kicker" data-i18n="bookKicker">Bookmarks</span>
+          <span class="face-title">bookmarq</span>
+          <span class="face-meta" data-i18n="bookMeta">Tags and privacy</span>
+        </span>
       </span>
     </template>
     <template id="card-guide">
       <span class="face face-guide">
-        <span class="face-kicker" data-i18n="guideKicker">Team work</span>
-        <span class="face-title" data-i18n="guideFace">FSWD guide</span>
-        <span class="face-meta" data-i18n="guideMeta">Setup notes</span>
+        <img class="face-art" src="assets/cards/guide.svg" alt="" />
+        <span class="face-copy">
+          <span class="face-kicker" data-i18n="guideKicker">Team work</span>
+          <span class="face-title" data-i18n="guideFace">FSWD guide</span>
+          <span class="face-meta" data-i18n="guideMeta">Setup notes</span>
+        </span>
       </span>
     </template>
     <template id="card-about">
       <span class="face face-about">
-        <span class="face-kicker" data-i18n="aboutKicker">Contact</span>
-        <span class="face-title" data-i18n="aboutFace">About Jin</span>
-        <span class="face-meta" data-i18n="aboutMeta">GitHub · LinkedIn</span>
+        <img class="face-art" src="assets/cards/about.svg" alt="" />
+        <span class="face-copy">
+          <span class="face-kicker" data-i18n="aboutKicker">Contact</span>
+          <span class="face-title" data-i18n="aboutFace">About Jin</span>
+          <span class="face-meta" data-i18n="aboutMeta">GitHub · LinkedIn</span>
+        </span>
       </span>
     </template>
 
     <template id="detail-msu">
       <p class="detail-kicker" data-i18n="msuKicker">Featured · team project</p>
       <h2 id="detail-title">MSU Institute</h2>
-      <p data-i18n="msuDetail">
-        I led the team that designed MSU Institute and migrated it from WordPress to a full-stack Next.js and Node.js architecture. The live site serves active users. The platform includes courses, quizzes, certificates, Stripe payments, Kinde login, and an admin area. Course data lives in PostgreSQL through Drizzle. Image uploads go to Google Cloud Storage.
-      </p>
-      <ul class="detail-stack">
-        <li>Next.js</li><li>TypeScript</li><li>Node.js</li><li>Drizzle</li><li>PostgreSQL</li><li>Kinde</li><li>Stripe</li><li>Google Cloud Storage</li>
-      </ul>
-      <p class="detail-actions">
+      <p class="detail-actions detail-actions-lead">
         <a class="btn" href="https://www.msu.institute" target="_blank" rel="noopener noreferrer" data-i18n="msuLive">Visit msu.institute</a>
         <a class="btn btn-ghost" id="msu-source-link" hidden href="https://github.com/Jin-fswd/MSU-interpreter-platform" target="_blank" rel="noopener noreferrer" data-i18n="msuSource">View source</a>
       </p>
+      <div class="detail-scroll">
+        <p data-i18n="msuSummary">
+          A live learning platform for interpreter training. I led the team that designed it and migrated it from WordPress to a full-stack Next.js and Node.js architecture. It serves active users.
+        </p>
+        <p data-i18n="msuRoleLine">
+          Lead developer on a team project. I designed the platform and led the move from WordPress to Next.js and Node.js.
+        </p>
+        <h3 data-i18n="msuBuiltTitle">What the platform does</h3>
+        <ul class="feature-list">
+          <li data-i18n="msuFeat1">Course catalog, chapters, lesson videos, and learner progress</li>
+          <li data-i18n="msuFeat2">Chapter quizzes with stored answers and pass tracking</li>
+          <li data-i18n="msuFeat3">Certificates issued after a learner finishes required videos and quizzes</li>
+          <li data-i18n="msuFeat4">Cart and Stripe Checkout for course payments</li>
+          <li data-i18n="msuFeat5">Kinde login for learner and admin sessions</li>
+          <li data-i18n="msuFeat6">Admin area for users, courses, certificates, payments, tags, and homepage recommendations</li>
+        </ul>
+        <h3 data-i18n="msuStackTitle">Stack</h3>
+        <ul class="detail-stack">
+          <li>Next.js</li><li>TypeScript</li><li>Node.js</li><li>Drizzle</li><li>PostgreSQL</li><li>Kinde</li><li>Stripe</li><li>Google Cloud Storage</li>
+        </ul>
+        <p data-i18n="msuStackNote">
+          App Router pages and API routes run on Node.js. Course data lives in PostgreSQL through Drizzle. Image uploads go to Google Cloud Storage. Payments go through Stripe Checkout and webhooks.
+        </p>
+        <figure class="arch">
+          <h3 id="arch-title" data-i18n="msuArchTitle">Architecture</h3>
+          <svg class="arch-svg" viewBox="0 0 920 340" role="img" aria-labelledby="arch-title arch-desc">
+            <title id="arch-desc" data-i18n="archDesc">
+              The browser talks to Next.js. Next.js uses Kinde for login, Stripe for payments, and Google Cloud Storage for files. Stripe webhooks report payment results back to Next.js. Next.js reads and writes PostgreSQL through Drizzle.
+            </title>
+            <defs>
+              <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                <path d="M0 0 L8 4 L0 8 Z" fill="#e2b15a" />
+              </marker>
+            </defs>
+            <rect x="20" y="78" width="140" height="72" rx="12" fill="#18211d" stroke="#e2b15a" />
+            <text x="90" y="120" text-anchor="middle" fill="#f4efe4" font-size="16" data-i18n="archBrowser">Browser</text>
+            <rect x="210" y="56" width="210" height="116" rx="14" fill="#1f6a52" stroke="#f4efe4" />
+            <text x="315" y="106" text-anchor="middle" fill="#f4efe4" font-size="16">Next.js</text>
+            <text x="315" y="130" text-anchor="middle" fill="#d8cbb6" font-size="13" data-i18n="archNext">pages + API routes</text>
+            <rect x="520" y="16" width="190" height="52" rx="12" fill="#18211d" stroke="#7dbaa4" />
+            <text x="615" y="48" text-anchor="middle" fill="#f4efe4" font-size="15" data-i18n="archKinde">Kinde login</text>
+            <rect x="520" y="88" width="190" height="52" rx="12" fill="#18211d" stroke="#7dbaa4" />
+            <text x="615" y="120" text-anchor="middle" fill="#f4efe4" font-size="15">Stripe</text>
+            <rect x="520" y="160" width="190" height="52" rx="12" fill="#18211d" stroke="#7dbaa4" />
+            <text x="615" y="192" text-anchor="middle" fill="#f4efe4" font-size="15" data-i18n="archGcs">Cloud Storage</text>
+            <rect x="210" y="236" width="210" height="72" rx="12" fill="#18211d" stroke="#e2b15a" />
+            <text x="315" y="266" text-anchor="middle" fill="#f4efe4" font-size="15">PostgreSQL</text>
+            <text x="315" y="288" text-anchor="middle" fill="#d8cbb6" font-size="12" data-i18n="archDrizzle">via Drizzle</text>
+            <line x1="160" y1="114" x2="206" y2="114" stroke="#e2b15a" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="420" y1="78" x2="516" y2="42" stroke="#e2b15a" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="420" y1="108" x2="516" y2="108" stroke="#e2b15a" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="520" y1="128" x2="424" y2="128" stroke="#e2b15a" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="420" y1="148" x2="516" y2="186" stroke="#e2b15a" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="315" y1="172" x2="315" y2="232" stroke="#e2b15a" stroke-width="2" marker-end="url(#arrow)" />
+          </svg>
+          <ol class="arch-fallback">
+            <li data-i18n="msuArch1">The browser loads the Next.js app and calls its API routes.</li>
+            <li data-i18n="msuArch2">Kinde handles login, callback, and logout.</li>
+            <li data-i18n="msuArch3">Stripe Checkout creates payment sessions; webhooks report the result back to the app.</li>
+            <li data-i18n="msuArch4">Course images upload to Google Cloud Storage.</li>
+            <li data-i18n="msuArch5">Next.js reads and writes course, quiz, certificate, and payment data in PostgreSQL through Drizzle.</li>
+          </ol>
+          <figcaption data-i18n="msuUiCaption">
+            Original illustration of how the parts fit together. Not a screenshot of the live product.
+          </figcaption>
+        </figure>
+      </div>
     </template>
 
     <template id="detail-flare">
@@ -239,9 +318,9 @@
       <p class="detail-actions" id="about-links"></p>
     </template>
 
-    <script src="js/config.js"></script>
-    <script src="js/i18n.js"></script>
-    <script src="js/cm-rotate.js"></script>
-    <script src="js/app.js"></script>
+    <script src="js/config.js?v=20261224p6"></script>
+    <script src="js/i18n.js?v=20261224p6"></script>
+    <script src="js/cm-rotate.js?v=20261224p6"></script>
+    <script src="js/app.js?v=20261224p6"></script>
   </body>
 </html>
