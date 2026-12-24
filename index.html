@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hyung jin (Jin) Ahn · Full-stack developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Hyung jin (Jin) Ahn, a full-stack developer. Featured work: the MSU Institute learning platform, migrated from WordPress to Next.js and Node.js."
+    />
+    <meta name="author" content="Hyung jin (Jin) Ahn" />
+    <meta name="theme-color" content="#14110d" />
+    <link rel="canonical" href="https://jin-fswd.github.io/" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jin-fswd.github.io/" />
+    <meta property="og:title" content="Hyung jin (Jin) Ahn · Full-stack developer" />
+    <meta
+      property="og:description"
+      content="Full-stack developer. Lead developer on the MSU Institute platform: courses, quizzes, certificates, and payments."
+    />
+    <meta property="og:image" content="https://jin-fswd.github.io/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ko_KR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hyung jin (Jin) Ahn · Full-stack developer" />
+    <meta
+      name="twitter:description"
+      content="Full-stack developer. Lead developer on the MSU Institute platform."
+    />
+    <meta name="twitter:image" content="https://jin-fswd.github.io/assets/og.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Hyung jin (Jin) Ahn",
+        "alternateName": "Jin Ahn",
+        "url": "https://jin-fswd.github.io/",
+        "jobTitle": "Full-stack developer",
+        "sameAs": ["https://github.com/Jin-fswd"]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">JA</span>
+          <span class="brand-name">Jin Ahn</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#msu" data-i18n="navWork">Work</a>
+          <a href="#about" data-i18n="navAbout">About</a>
+          <a href="#contact" data-i18n="navContact">Contact</a>
+        </nav>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">
+            EN
+          </button>
+          <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">
+            한국어
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="intro wrap" id="top">
+        <p class="kicker" data-i18n="introKicker">Full-stack developer</p>
+        <h1>
+          <span data-i18n="introName">Hyung jin (Jin) Ahn</span>
+        </h1>
+        <p class="lede" data-i18n="introLede">
+          I design and ship web products that people actually use. The work below starts with the platform I led for MSU Institute.
+        </p>
+      </section>
+
+      <section class="case" id="msu" aria-labelledby="msu-title">
+        <div class="wrap case-wrap">
+          <div class="case-head">
+            <p class="case-index" data-i18n="msuIndex">Featured case study</p>
+            <p class="case-role" data-i18n="msuRole">Lead developer · team project</p>
+            <h2 id="msu-title" data-i18n="msuTitle">MSU Institute</h2>
+            <p class="case-summary" data-i18n="msuSummary">
+              A live learning platform for interpreter training. I led the team that designed it and migrated it from WordPress to a full-stack Next.js and Node.js architecture. It serves active users.
+            </p>
+            <div class="case-actions">
+              <a
+                class="btn btn-primary"
+                href="https://www.msu.institute"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="msuLive"
+              >
+                Visit msu.institute
+              </a>
+              <a
+                class="btn btn-ghost"
+                id="msu-source-link"
+                hidden
+                href="https://github.com/Jin-fswd/MSU-interpreter-platform"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="msuSource"
+              >
+                View source
+              </a>
+            </div>
+          </div>
+
+          <figure class="ui-stage" aria-labelledby="ui-caption">
+            <div class="ui-chrome" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <p>msu.institute / learn</p>
+            </div>
+            <div class="ui-board" aria-hidden="true">
+              <aside class="ui-rail">
+                <p class="ui-rail-label" data-i18n="uiCourse">Course</p>
+                <ol>
+                  <li class="is-done" data-i18n="uiCh1">01 · Foundations</li>
+                  <li class="is-current" data-i18n="uiCh2">02 · Practice</li>
+                  <li data-i18n="uiCh3">03 · Ethics</li>
+                  <li data-i18n="uiQuizNav">Quiz · Chapter 2</li>
+                </ol>
+              </aside>
+              <div class="ui-main">
+                <div class="ui-lesson">
+                  <p class="ui-kicker" data-i18n="uiLesson">Lesson</p>
+                  <p class="ui-lesson-title" data-i18n="uiLessonTitle">Note-taking under live speech</p>
+                  <div class="ui-video">
+                    <span class="ui-play"></span>
+                  </div>
+                </div>
+                <div class="ui-quiz">
+                  <p class="ui-kicker" data-i18n="uiQuiz">Quiz</p>
+                  <p class="ui-q" data-i18n="uiQuizQ">Which note is most useful for consecutive interpreting?</p>
+                  <ul>
+                    <li data-i18n="uiQuizA">A full transcript of every word</li>
+                    <li class="is-picked" data-i18n="uiQuizB">Key ideas, links, and numbers</li>
+                    <li data-i18n="uiQuizC">Only the speaker’s name</li>
+                  </ul>
+                </div>
+              </div>
+              <aside class="ui-side">
+                <p class="ui-kicker" data-i18n="uiProgress">Progress</p>
+                <div class="ui-meter"><span></span></div>
+                <p class="ui-meter-label" data-i18n="uiProgressLabel">Videos and quizzes</p>
+                <div class="ui-cert">
+                  <p data-i18n="uiCert">Certificate</p>
+                  <span data-i18n="uiCertNote">Issued after completion</span>
+                </div>
+                <div class="ui-pay">
+                  <p data-i18n="uiCheckout">Checkout</p>
+                  <span>Stripe</span>
+                </div>
+              </aside>
+            </div>
+            <figcaption id="ui-caption" data-i18n="msuUiCaption">
+              Original illustration of the learning flow: lessons, quizzes, progress, certificates, and checkout. Not a screenshot of the live product.
+            </figcaption>
+          </figure>
+
+          <div class="case-grid">
+            <article>
+              <h3 data-i18n="msuBuiltTitle">What the platform does</h3>
+              <ul class="feature-list">
+                <li data-i18n="msuFeat1">Course catalog, chapters, lesson videos, and learner progress</li>
+                <li data-i18n="msuFeat2">Chapter quizzes with stored answers and pass tracking</li>
+                <li data-i18n="msuFeat3">Certificates issued after a learner finishes required videos and quizzes</li>
+                <li data-i18n="msuFeat4">Cart and Stripe Checkout for course payments</li>
+                <li data-i18n="msuFeat5">Kinde login for learner and admin sessions</li>
+                <li data-i18n="msuFeat6">Admin area for users, courses, certificates, payments, tags, and homepage recommendations</li>
+              </ul>
+            </article>
+            <article>
+              <h3 data-i18n="msuStackTitle">Stack in the codebase</h3>
+              <ul class="stack-list">
+                <li>Next.js</li>
+                <li>TypeScript</li>
+                <li>Node.js</li>
+                <li>Drizzle ORM</li>
+                <li>PostgreSQL</li>
+                <li>Kinde</li>
+                <li>Stripe</li>
+                <li>Google Cloud Storage</li>
+              </ul>
+              <p class="stack-note" data-i18n="msuStackNote">
+                App Router pages and API routes run on Node.js. Course data lives in PostgreSQL through Drizzle. Image uploads go to Google Cloud Storage. Payments go through Stripe Checkout and webhooks.
+              </p>
+            </article>
+          </div>
+
+          <figure class="arch" aria-labelledby="arch-title">
+            <h3 id="arch-title" data-i18n="msuArchTitle">Architecture</h3>
+            <svg
+              class="arch-svg"
+              viewBox="0 0 920 280"
+              role="img"
+              aria-labelledby="arch-title arch-desc"
+            >
+              <title id="arch-desc" data-i18n="archDesc">
+                Browser talks to Next.js. Next.js uses Kinde for login, Stripe for payments, Google Cloud Storage for files, and Drizzle to reach PostgreSQL.
+              </title>
+              <defs>
+                <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                  <path d="M0 0 L8 4 L0 8 Z" fill="#d4923a" />
+                </marker>
+              </defs>
+              <rect x="20" y="100" width="140" height="72" rx="12" fill="#1e1a15" stroke="#d4923a" />
+              <text x="90" y="142" text-anchor="middle" fill="#f4ecdf" font-size="16" data-i18n="archBrowser">Browser</text>
+
+              <rect x="230" y="78" width="200" height="116" rx="14" fill="#241c14" stroke="#f4ecdf" />
+              <text x="330" y="128" text-anchor="middle" fill="#f4ecdf" font-size="16">Next.js</text>
+              <text x="330" y="152" text-anchor="middle" fill="#d8cbb6" font-size="13" data-i18n="archNext">pages + API routes</text>
+
+              <rect x="510" y="18" width="180" height="56" rx="12" fill="#1e1a15" stroke="#6f7d66" />
+              <text x="600" y="52" text-anchor="middle" fill="#f4ecdf" font-size="15" data-i18n="archKinde">Kinde login</text>
+
+              <rect x="510" y="110" width="180" height="56" rx="12" fill="#1e1a15" stroke="#6f7d66" />
+              <text x="600" y="144" text-anchor="middle" fill="#f4ecdf" font-size="15">Stripe</text>
+
+              <rect x="510" y="202" width="180" height="56" rx="12" fill="#1e1a15" stroke="#6f7d66" />
+              <text x="600" y="236" text-anchor="middle" fill="#f4ecdf" font-size="15" data-i18n="archGcs">Cloud Storage</text>
+
+              <rect x="740" y="100" width="160" height="72" rx="12" fill="#1e1a15" stroke="#c2412d" />
+              <text x="820" y="132" text-anchor="middle" fill="#f4ecdf" font-size="15">PostgreSQL</text>
+              <text x="820" y="154" text-anchor="middle" fill="#d8cbb6" font-size="12" data-i18n="archDrizzle">via Drizzle</text>
+
+              <line x1="160" y1="136" x2="226" y2="136" stroke="#d4923a" stroke-width="2" marker-end="url(#arrow)" />
+              <line x1="430" y1="110" x2="506" y2="50" stroke="#d4923a" stroke-width="2" marker-end="url(#arrow)" />
+              <line x1="430" y1="136" x2="506" y2="138" stroke="#d4923a" stroke-width="2" marker-end="url(#arrow)" />
+              <line x1="430" y1="162" x2="506" y2="226" stroke="#d4923a" stroke-width="2" marker-end="url(#arrow)" />
+              <line x1="690" y1="138" x2="736" y2="136" stroke="#d4923a" stroke-width="2" marker-end="url(#arrow)" />
+            </svg>
+            <ol class="arch-fallback">
+              <li data-i18n="msuArch1">The browser loads the Next.js app and calls its API routes.</li>
+              <li data-i18n="msuArch2">Kinde handles login, callback, and logout.</li>
+              <li data-i18n="msuArch3">Stripe Checkout creates payment sessions; webhooks record the result.</li>
+              <li data-i18n="msuArch4">Course images upload to Google Cloud Storage.</li>
+              <li data-i18n="msuArch5">Drizzle reads and writes course, quiz, certificate, and payment data in PostgreSQL.</li>
+            </ol>
+          </figure>
+        </div>
+      </section>
+
+      <section class="work wrap" id="work" aria-labelledby="work-title">
+        <h2 id="work-title" data-i18n="workTitle">Other projects</h2>
+        <p class="section-lede" data-i18n="workLede">
+          Smaller work, kept in proportion to the MSU platform.
+        </p>
+        <div class="project-grid">
+          <article class="project-card">
+            <p class="project-kicker" data-i18n="bookKicker">Bookmark manager</p>
+            <h3>bookmarq</h3>
+            <p data-i18n="bookBody">
+              A bookmark manager with tags, categories, and public or private bookmarks. React and TypeScript on the front end; Bun, Hono, Drizzle, and PostgreSQL on the back end, with Kinde login.
+            </p>
+            <ul class="mini-stack">
+              <li>React</li>
+              <li>TypeScript</li>
+              <li>TanStack</li>
+              <li>Tailwind</li>
+              <li>Bun</li>
+              <li>Hono</li>
+              <li>Drizzle</li>
+              <li>PostgreSQL</li>
+              <li>Kinde</li>
+            </ul>
+            <a
+              class="text-link"
+              href="https://github.com/Jin-fswd/bookmarq"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="bookLink"
+            >
+              View source
+            </a>
+          </article>
+          <article class="project-card">
+            <p class="project-kicker" data-i18n="docsKicker">Team work</p>
+            <h3 data-i18n="docsTitle">FSWD setup guide</h3>
+            <p data-i18n="docsBody">
+              A team documentation site for new Full-Stack Web Development students. It walks through Visual Studio Code, Node.js, npm, Git, extensions, troubleshooting, and a glossary.
+            </p>
+            <ul class="mini-stack">
+              <li>MkDocs</li>
+              <li>Material</li>
+              <li>GitHub Pages</li>
+            </ul>
+            <p class="project-links">
+              <a
+                class="text-link"
+                href="https://jin-fswd.github.io/COMM_mkdocs/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="docsLive"
+              >
+                Open the live guide
+              </a>
+              <a
+                class="text-link"
+                href="https://github.com/Jin-fswd/COMM_mkdocs"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="docsSource"
+              >
+                View source
+              </a>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="about wrap" id="about" aria-labelledby="about-title">
+        <h2 id="about-title" data-i18n="aboutTitle">About</h2>
+        <div class="about-grid">
+          <p data-i18n="aboutBody">
+            I am a full-stack developer. The public work on this site is the MSU Institute platform, bookmarq, and a team documentation guide. I care about the path from interface to database: login, payments, content, and the admin tools that keep a product running.
+          </p>
+          <ul class="about-points">
+            <li data-i18n="aboutPoint1">Lead developer on a live Next.js product used by real learners</li>
+            <li data-i18n="aboutPoint2">Comfortable across React, TypeScript, Node.js, and PostgreSQL</li>
+            <li data-i18n="aboutPoint3">English and Korean</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="contact wrap" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title" data-i18n="contactTitle">Contact</h2>
+        <p data-i18n="contactBody">
+          The best place to reach me is GitHub.
+        </p>
+        <p>
+          <a
+            class="btn btn-primary"
+            href="https://github.com/Jin-fswd"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="contactGithub"
+          >
+            github.com/Jin-fswd
+          </a>
+        </p>
+        <ul class="contact-extra" id="contact-extra" hidden></ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p data-i18n="footerNote">Hyung jin (Jin) Ahn · Full-stack developer</p>
+        <a href="#top" data-i18n="backTop">Back to top</a>
+      </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
