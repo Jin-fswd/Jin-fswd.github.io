@@ -4,6 +4,8 @@ Personal site for [https://jin-fswd.github.io/](https://jin-fswd.github.io/).
 
 Plain HTML, CSS, and JavaScript. GitHub Pages can serve it from the root of `main` with no build step.
 
+The first screen is a spinning wheel of project cards. Drag, scroll, or use the arrow keys to turn it. Open a card for details.
+
 ## Local preview
 
 ```bash
@@ -14,14 +16,15 @@ Then open `http://localhost:8080`.
 
 ## Language
 
-The page loads in English. Use the **EN / 한국어** toggle to switch. The choice is stored in the browser.
+The page loads in English. Use the **EN / 한국어** toggle to switch.
 
 ## Later additions
 
-Edit `js/config.js`:
+Edit `js/config.js` for GitHub, LinkedIn, resume, and email. `MSU_SOURCE_LINK.enabled` stays `false` unless the MSU source link should appear.
 
-- `resumeUrl`, `linkedinUrl`, and `email` stay hidden while empty
-- `MSU_SOURCE_LINK.enabled` is `false` by default; set it to `true` to show the MSU source repository link
+## Wheel credit
+
+The card wheel is adapted from `cm-rotate.js`, Copyright (c) 2013 Jongmin Kim ([http://cmiscm.com](http://cmiscm.com)), MIT licensed. The licence text is in `js/cm-rotate.js`.
 
 ## Daily improvements
 

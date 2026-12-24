@@ -3,8 +3,8 @@
   "short_name": "Jin Ahn",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#f4ecdf",
-  "theme_color": "#14110d",
+  "background_color": "#101614",
+  "theme_color": "#101614",
   "icons": [
     {
       "src": "assets/favicon.svg",

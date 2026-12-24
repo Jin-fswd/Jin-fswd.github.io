@@ -2,37 +2,37 @@
 
 One small improvement per day. Each item is independent and worth a single commit.
 
-- [ ] Add a visible focus style for in-page skip-link landing targets
-- [ ] Add `aria-current` to the nav link for the section in view
-- [ ] Make the language toggle announce the active language to screen readers
-- [ ] Persist reduced-motion preference in a class on `<html>` for easier CSS hooks
-- [ ] Add a print stylesheet that keeps the MSU case study readable
-- [ ] Self-host the two webfonts to remove the Google Fonts request
-- [ ] Add `font-display: swap` fallback metrics to reduce layout shift
-- [ ] Compress `assets/og.png` and add a WebP alternate
-- [ ] Add a 32×32 PNG favicon fallback for older browsers
+- [ ] Add a visible “spin” affordance on the first card hover
+- [ ] Snap the wheel to the nearest card after inertia ends
+- [ ] Announce the front card name to screen readers after a spin
+- [ ] Keep focus on the opened card’s matching wheel button after close
+- [ ] Add Korean accessible names for cloned wheel cards
+- [ ] Make the detail card animate from its arc position
+- [ ] Return the detail card to the arc on close
+- [ ] Add a hash for the closed wheel state
+- [ ] Pause inertia when a detail view opens
+- [ ] Support Home and End to jump to the first and last project
+- [ ] Add a skip control that focuses the MSU card
+- [ ] Increase tap targets on the language toggle for phones
+- [ ] Tune wheel radius separately for short laptop screens
+- [ ] Keep the front-card label from covering the lowest visible card
+- [ ] Add a reduced-motion path that jumps instead of spinning
+- [ ] Self-host the three webfonts
+- [ ] Add a 32×32 PNG favicon fallback
+- [ ] Compress the social preview image
 - [ ] Add Korean copy to `404.html`
-- [ ] Add a short MSU learner-flow section: enroll, watch, quiz, certificate
-- [ ] Document the Stripe Checkout and webhook path in the case study
-- [ ] Document certificate eligibility rules from the platform code
-- [ ] Add a note on Google Cloud Storage image uploads in the architecture list
-- [ ] Expand the bookmarq card with the public/private bookmark rule
-- [ ] Expand the MkDocs card with the guide’s chapter list
-- [ ] Add a “stack by project” table on the About section
-- [ ] Add Open Graph locale tags that switch with the language toggle
-- [ ] Add a JSON-LD `WebSite` block next to the existing `Person` block
-- [ ] Add a Content Security Policy meta tag suitable for GitHub Pages
-- [ ] Add a simple HTML validator check in GitHub Actions
-- [ ] Add a link checker for outbound URLs in GitHub Actions
-- [ ] Add a Playwright smoke test for language toggle and MSU CTA
-- [ ] Add a Playwright check that the MSU source link stays hidden by default
-- [ ] Add an axe accessibility scan in CI
+- [ ] Add Open Graph text that switches with the language toggle
+- [ ] Add a JSON-LD `Person` block with GitHub and LinkedIn
+- [ ] Add a Content Security Policy meta tag for GitHub Pages
+- [ ] Add an HTML validator check in GitHub Actions
+- [ ] Add a link checker for outbound URLs
+- [ ] Add a Playwright test for drag that does not open a card
+- [ ] Add a Playwright test for hash open, close, and back
+- [ ] Add a Playwright test that MSU is the front card on load
+- [ ] Add an axe scan for the wheel and detail dialog
 - [ ] Add a Lighthouse CI budget for the homepage
-- [ ] Animate the architecture arrows only when motion is allowed
-- [ ] Add a subtle hover state for project cards
-- [ ] Add keyboard shortcuts: `1` Work, `2` About, `3` Contact
-- [ ] Add a Korean glossary for stack names that stay in English
-- [ ] Add `hreflang` alternate hints for English and Korean
-- [ ] Add a last-updated date in the footer, sourced from the latest commit
-- [ ] Add resume, LinkedIn, and email through `js/config.js` when those URLs exist
-- [ ] Turn on `MSU_SOURCE_LINK` in `js/config.js` when the source repo is ready to share
+- [ ] Translate the noscript project list completely in Korean
+- [ ] Add a print stylesheet for the project list
+- [ ] Show resume on the About card when `resumeUrl` is set
+- [ ] Turn on `MSU_SOURCE_LINK` only when the source repo is ready to share
+- [ ] Add a short credit line for the wheel in the page footer
