@@ -60,6 +60,9 @@
     this.lastTime = 0;
     this.raf = 0;
     this.paused = false;
+    this.heldCard = null;
+    this.snapping = false;
+    this.snapTarget = null;
     this.bound = {};
     this.slotCount = this.cards.length;
     if (!options.gap && this.slotCount) {
@@ -121,7 +124,15 @@
 
   CardWheel.prototype.setPaused = function (paused) {
     this.paused = paused;
-    if (paused) this.velocity = 0;
+    if (paused) {
+      this.velocity = 0;
+      this.snapping = false;
+      this.snapTarget = null;
+    }
+  };
+
+  CardWheel.prototype.holdCard = function (card) {
+    this.heldCard = card || null;
   };
 
   CardWheel.prototype.setReducedMotion = function (value) {
@@ -129,9 +140,39 @@
     if (this.reducedMotion) this.velocity = 0;
   };
 
+  CardWheel.prototype.nearestTurn = function () {
+    var slot = this.frontCardIndex();
+    var current = wrapAngle(270 + this.rotation + slot * this.gap);
+    var turn = 270 - current;
+    if (turn > 180) turn -= 360;
+    if (turn < -180) turn += 360;
+    return turn;
+  };
+
+  CardWheel.prototype.snapToNearest = function (animate) {
+    var turn = this.nearestTurn();
+    if (Math.abs(turn) < 0.05) {
+      this.snapping = false;
+      this.snapTarget = null;
+      return;
+    }
+    if (!animate || this.reducedMotion) {
+      this.rotation = wrapAngle(this.rotation + turn);
+      this.velocity = 0;
+      this.snapping = false;
+      this.snapTarget = null;
+      this.render();
+      return;
+    }
+    this.snapping = true;
+    this.snapTarget = wrapAngle(this.rotation + turn);
+  };
+
   CardWheel.prototype.spinBy = function (degrees) {
     this.rotation = wrapAngle(this.rotation + degrees);
     this.velocity = 0;
+    this.snapping = false;
+    this.snapTarget = null;
     this.render();
   };
 
@@ -182,6 +223,8 @@
     if (this.paused) return;
     if (event.pointerType === "mouse" && event.button !== 0) return;
     this.dragging = true;
+    this.snapping = false;
+    this.snapTarget = null;
     this.dragMoved = false;
     this.pointerId = event.pointerId;
     this.startX = this.lastX = event.clientX;
@@ -238,9 +281,12 @@
     var delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
     if (!delta) return;
     event.preventDefault();
+    this.snapping = false;
+    this.snapTarget = null;
     this.rotation = wrapAngle(this.rotation + delta * 0.08);
     this.velocity = this.reducedMotion ? 0 : delta * 0.02;
     this.render();
+    if (this.reducedMotion) this.snapToNearest(false);
   };
 
   CardWheel.prototype.onKey = function (event) {
@@ -268,6 +314,25 @@
       this.rotation = wrapAngle(this.rotation + this.velocity);
       this.velocity *= this.reducedMotion ? 0 : 0.95;
       this.render();
+    } else if (!this.dragging && !this.paused) {
+      this.velocity = 0;
+      if (this.snapping && this.snapTarget != null) {
+        var current = this.rotation;
+        var delta = this.snapTarget - current;
+        if (delta > 180) delta -= 360;
+        if (delta < -180) delta += 360;
+        if (Math.abs(delta) < 0.2) {
+          this.rotation = this.snapTarget;
+          this.snapping = false;
+          this.snapTarget = null;
+        } else {
+          this.rotation = wrapAngle(this.rotation + delta * 0.22);
+        }
+        this.render();
+      } else if (!this.snapping) {
+        var turn = this.nearestTurn();
+        if (Math.abs(turn) > 0.4) this.snapToNearest(!this.reducedMotion);
+      }
     } else if (!this.dragging) {
       this.velocity = 0;
     }
@@ -286,6 +351,7 @@
     for (var slot = 0; slot < this.slotCount; slot++) {
       var angle = wrapAngle(270 + this.rotation + slot * this.gap);
       var card = this.cards[slot];
+      if (card === this.heldCard) continue;
       if (angle > 18 && angle < 162) {
         card.style.visibility = "hidden";
         card.style.pointerEvents = "none";
@@ -312,6 +378,10 @@
     card.style.transform =
       "translate(" + x + "px, " + y + "px) rotate(" + tilt + "deg) scale(" + scale + ")";
     card.dataset.angle = String(Math.round(angle));
+    card.dataset.tx = String(x);
+    card.dataset.ty = String(y);
+    card.dataset.rot = String(tilt);
+    card.dataset.scale = String(scale);
   };
 
   CardWheel.prototype.cardBox = function (card) {

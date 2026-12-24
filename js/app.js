@@ -14,12 +14,18 @@
   var detail = document.getElementById("detail");
   var detailCopy = document.getElementById("detail-copy");
   var detailCard = document.getElementById("detail-card");
+  var detailPanel = document.querySelector(".detail-panel");
   var closeBtn = document.getElementById("detail-close");
   var frontLabel = document.getElementById("front-label");
   var langButtons = document.querySelectorAll(".lang-btn");
   var wheel = null;
   var openId = null;
   var lastFocus = null;
+  var lifted = null;
+  var closing = false;
+  var motionToken = 0;
+  var motionFrame = 0;
+  var currentPose = null;
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   document.documentElement.classList.add("js");
@@ -29,38 +35,50 @@
     return stored === "ko" ? "ko" : "en";
   }
 
-  function t(key) {
-    var strings = dict[lang()] || dict.en;
-    return strings[key] || dict.en[key] || key;
+  function lookup(key) {
+    var strings = dict[lang()] || {};
+    if (strings[key]) return strings[key];
+    if (dict.en && dict.en[key]) return dict.en[key];
+    return "";
+  }
+
+  function t(key, fallback) {
+    return lookup(key) || fallback || "";
+  }
+
+  function translateTree(root) {
+    root.querySelectorAll("[data-i18n]").forEach(function (node) {
+      var value = lookup(node.getAttribute("data-i18n"));
+      if (value) node.textContent = value;
+    });
+    root.querySelectorAll("[data-i18n-aria]").forEach(function (node) {
+      var value = lookup(node.getAttribute("data-i18n-aria"));
+      if (value) node.setAttribute("aria-label", value);
+    });
   }
 
   function applyLang(next) {
-    var strings = dict[next] || dict.en;
+    localStorage.setItem("lang", next);
     document.documentElement.lang = next;
-    document.title = strings.docTitle;
-    document.querySelectorAll("[data-i18n]").forEach(function (node) {
-      var key = node.getAttribute("data-i18n");
-      if (strings[key]) node.textContent = strings[key];
-    });
-    document.querySelectorAll("[data-i18n-aria]").forEach(function (node) {
-      var key = node.getAttribute("data-i18n-aria");
-      if (strings[key]) node.setAttribute("aria-label", strings[key]);
-    });
+    var title = lookup("docTitle");
+    if (title) document.title = title;
+    translateTree(document);
     var toggle = document.querySelector(".lang-toggle");
-    if (toggle) toggle.setAttribute("aria-label", strings.langLabel);
-    if (wheelEl) wheelEl.setAttribute("aria-label", strings.wheelLabel);
+    var langLabel = lookup("langLabel");
+    if (toggle && langLabel) toggle.setAttribute("aria-label", langLabel);
+    var wheelLabel = lookup("wheelLabel");
+    if (wheelEl && wheelLabel) wheelEl.setAttribute("aria-label", wheelLabel);
     langButtons.forEach(function (button) {
       button.setAttribute("aria-pressed", button.getAttribute("data-lang") === next ? "true" : "false");
     });
-    localStorage.setItem("lang", next);
     refreshCardNames();
     if (openId) fillDetail(openId);
     updateFrontLabel();
   }
 
   function projectTitle(id) {
-    if (id === "guide") return t("guideTitle");
-    if (id === "about") return t("aboutTitle");
+    if (id === "guide") return t("guideTitle", "FSWD setup guide");
+    if (id === "about") return t("aboutTitle", "About");
     var found = PROJECTS.filter(function (item) { return item.id === id; })[0];
     return found ? found.title : id;
   }
@@ -73,10 +91,7 @@
       if (!template) return;
       card.innerHTML = "";
       card.appendChild(template.content.cloneNode(true));
-      card.querySelectorAll("[data-i18n]").forEach(function (node) {
-        var key = node.getAttribute("data-i18n");
-        node.textContent = t(key);
-      });
+      translateTree(card);
     });
   }
 
@@ -89,6 +104,7 @@
         button.className = "wheel-card";
         button.setAttribute("data-project", project.id);
         button.setAttribute("data-card-index", String(index));
+        button.setAttribute("data-copy", String(copy));
         if (project.featured) button.setAttribute("data-featured", "true");
         if (copy > 0) {
           button.setAttribute("aria-hidden", "true");
@@ -109,13 +125,14 @@
 
   function metrics() {
     var mobile = window.innerWidth < 720;
+    var short = !mobile && window.innerHeight < 800;
     return {
-      cardWidth: mobile ? 148 : 200,
-      cardHeight: mobile ? 222 : 300,
-      yOffset: mobile ? 8 : 18,
-      radius: mobile ? 250 : 360,
-      stretch: mobile ? 1.28 : 1.85,
-      maxScale: mobile ? 1.08 : 1.28,
+      cardWidth: mobile ? 148 : short ? 176 : 200,
+      cardHeight: mobile ? 222 : short ? 264 : 300,
+      yOffset: mobile ? -70 : 10,
+      radius: mobile ? 430 : short ? 300 : 340,
+      stretch: mobile ? 1.22 : short ? 1.7 : 1.85,
+      maxScale: mobile ? 1.02 : short ? 1.16 : 1.22,
       minScale: mobile ? 0.7 : 0.72,
       gap: 30
     };
@@ -157,12 +174,9 @@
     detailCopy.appendChild(template.content.cloneNode(true));
     detailCard.innerHTML = "";
     detailCard.appendChild(face.content.cloneNode(true));
-    detailCopy.querySelectorAll("[data-i18n]").forEach(function (node) {
-      node.textContent = t(node.getAttribute("data-i18n"));
-    });
-    detailCard.querySelectorAll("[data-i18n]").forEach(function (node) {
-      node.textContent = t(node.getAttribute("data-i18n"));
-    });
+    translateTree(detailCopy);
+    translateTree(detailCard);
+    detailPanel.classList.toggle("is-wide", id === "msu");
 
     var source = document.getElementById("msu-source-link");
     if (source) {
@@ -178,10 +192,10 @@
     var aboutLinks = document.getElementById("about-links");
     if (aboutLinks) {
       aboutLinks.innerHTML = "";
-      addContact(aboutLinks, config.githubUrl, t("github"));
-      addContact(aboutLinks, config.linkedinUrl, t("linkedin"));
-      addContact(aboutLinks, config.resumeUrl, t("resume"));
-      if (config.email) addContact(aboutLinks, "mailto:" + config.email, t("email"));
+      addContact(aboutLinks, config.githubUrl, t("github", "GitHub"));
+      addContact(aboutLinks, config.linkedinUrl, t("linkedin", "LinkedIn"));
+      addContact(aboutLinks, config.resumeUrl, t("resume", "Resume"));
+      if (config.email) addContact(aboutLinks, "mailto:" + config.email, t("email", "Email"));
     }
   }
 
@@ -198,14 +212,165 @@
     parent.appendChild(a);
   }
 
+  function visibleCardFor(id, preferred) {
+    if (preferred && preferred.getAttribute("data-project") === id) return preferred;
+    var best = null;
+    var bestDelta = 999;
+    var cards = wheel ? wheel.cards : [];
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      if (card.getAttribute("data-project") !== id) continue;
+      if (card.style.visibility === "hidden") continue;
+      var angle = Number(card.dataset.angle || 270);
+      var delta = Math.abs(angle - 270);
+      if (delta > 180) delta = 360 - delta;
+      if (delta < bestDelta) {
+        bestDelta = delta;
+        best = card;
+      }
+    }
+    return best || cards.filter(function (card) {
+      return card.getAttribute("data-project") === id;
+    })[0];
+  }
+
+  function homePose(card) {
+    var wheelRect = wheelEl.getBoundingClientRect();
+    return {
+      x: wheelRect.left + Number(card.dataset.tx || 0),
+      y: wheelRect.top + Number(card.dataset.ty || 0),
+      rot: Number(card.dataset.rot || 0),
+      scale: Number(card.dataset.scale || 1),
+      w: card.offsetWidth,
+      h: card.offsetHeight
+    };
+  }
+
+  function destPose() {
+    var rect = detailCard.getBoundingClientRect();
+    var face = detailCard.querySelector(".face");
+    if (face) rect = face.getBoundingClientRect();
+    return {
+      x: rect.left,
+      y: rect.top,
+      rot: 0,
+      scale: 1,
+      w: rect.width,
+      h: rect.height
+    };
+  }
+
+  function applyPose(card, pose) {
+    currentPose = pose;
+    card.style.width = pose.w + "px";
+    card.style.height = pose.h + "px";
+    card.style.transform =
+      "translate(" + pose.x + "px, " + pose.y + "px) rotate(" + pose.rot + "deg) scale(" + pose.scale + ")";
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function lerpPose(from, to, t) {
+    var rot = from.rot;
+    var delta = to.rot - from.rot;
+    if (delta > 180) delta -= 360;
+    if (delta < -180) delta += 360;
+    return {
+      x: lerp(from.x, to.x, t),
+      y: lerp(from.y, to.y, t),
+      rot: rot + delta * t,
+      scale: lerp(from.scale, to.scale, t),
+      w: lerp(from.w, to.w, t),
+      h: lerp(from.h, to.h, t)
+    };
+  }
+
+  function stopMotion() {
+    motionToken += 1;
+    if (motionFrame) window.cancelAnimationFrame(motionFrame);
+    motionFrame = 0;
+  }
+
+  function animatePose(card, from, to, done) {
+    var token = motionToken;
+    if (reduced) {
+      applyPose(card, to);
+      if (done) done();
+      return;
+    }
+    var start = performance.now();
+    var duration = 460;
+    function frame(now) {
+      if (token !== motionToken) return;
+      var t = Math.min(1, (now - start) / duration);
+      var eased = 1 - Math.pow(1 - t, 3);
+      applyPose(card, lerpPose(from, to, eased));
+      if (t < 1) motionFrame = window.requestAnimationFrame(frame);
+      else {
+        motionFrame = 0;
+        if (done) done();
+      }
+    }
+    motionFrame = window.requestAnimationFrame(frame);
+  }
+
+  function liftCard(card) {
+    lifted = card;
+    if (wheel) wheel.holdCard(card);
+    card.classList.add("is-lifted");
+    card.style.zIndex = "320";
+    card.style.visibility = "visible";
+    card.setAttribute("aria-hidden", "true");
+    card.tabIndex = -1;
+    detailCard.style.visibility = "hidden";
+  }
+
+  function releaseCard() {
+    if (!lifted) return;
+    var card = lifted;
+    card.classList.remove("is-lifted");
+    card.style.width = "";
+    card.style.height = "";
+    card.style.left = "";
+    card.style.top = "";
+    if (card.getAttribute("data-copy") === "0") {
+      card.removeAttribute("aria-hidden");
+      card.tabIndex = 0;
+    }
+    lifted = null;
+    if (wheel) {
+      wheel.holdCard(null);
+      wheel.render();
+    }
+    detailCard.style.visibility = "";
+  }
+
+  function settleLifted() {
+    if (!lifted) return;
+    applyPose(lifted, destPose());
+  }
+
   function openProject(id, sourceEl) {
     if (!document.getElementById("detail-" + id)) return;
-    lastFocus = sourceEl || document.activeElement;
+    if (closing) return;
+    if (openId === id && (lifted || detail.hidden === false)) return;
+    if (openId && openId !== id) {
+      stopMotion();
+      finishClose(true);
+    }
+
+    var card = visibleCardFor(id, sourceEl);
+    lastFocus = card || sourceEl || document.activeElement;
     openId = id;
     if (wheel) {
       wheel.setPaused(true);
-      wheel.bringToFront(id);
+      if (!sourceEl) wheel.bringToFront(id);
+      card = visibleCardFor(id, sourceEl || card);
+      lastFocus = card || lastFocus;
     }
+
     fillDetail(id);
     detail.hidden = false;
     document.body.classList.add("detail-open");
@@ -213,26 +378,77 @@
     if (location.hash !== "#" + id) {
       history.pushState({ card: id }, "", "#" + id);
     }
-    closeBtn.focus();
+
+    stopMotion();
+    if (!card || reduced) {
+      detailCard.style.visibility = "";
+      document.body.classList.add("detail-settled");
+      closeBtn.focus();
+      return;
+    }
+
+    var from = homePose(card);
+    liftCard(card);
+    applyPose(card, from);
+    window.requestAnimationFrame(function () {
+      if (openId !== id) return;
+      animatePose(card, from, destPose(), function () {
+        settleLifted();
+        document.body.classList.add("detail-settled");
+        closeBtn.focus();
+      });
+    });
   }
 
-  function closeProject(fromPop) {
-    if (!openId) return;
+  function finishClose(fromPop) {
+    closing = false;
+    currentPose = null;
     detail.hidden = true;
     document.body.classList.remove("detail-open");
+    document.body.classList.remove("detail-settled");
     document.body.style.overflow = "";
     openId = null;
+    releaseCard();
     if (wheel) {
       wheel.setPaused(false);
       wheel.measure();
       wheel.render();
+      wheel.snapToNearest(!reduced);
     }
     if (!fromPop && location.hash) {
       if (history.state && history.state.card) history.back();
       else history.replaceState({}, "", location.pathname + location.search);
     }
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    var focusTarget = lastFocus;
+    if (focusTarget && focusTarget.getAttribute && focusTarget.getAttribute("data-copy") !== "0") {
+      var id = focusTarget.getAttribute("data-project");
+      focusTarget = document.querySelector('.wheel-card[data-project="' + id + '"][data-copy="0"]') || focusTarget;
+    }
+    if (focusTarget && focusTarget.focus) focusTarget.focus();
     else if (wheelEl) wheelEl.focus();
+  }
+
+  function closeProject(fromPop) {
+    if (!openId || closing) return;
+    closing = true;
+    stopMotion();
+    if (!lifted || reduced) {
+      closing = false;
+      finishClose(fromPop);
+      return;
+    }
+    var card = lifted;
+    var from = currentPose || destPose();
+    if (wheel) {
+      wheel.holdCard(null);
+      wheel.render();
+      wheel.holdCard(card);
+    }
+    var to = homePose(card);
+    animatePose(card, from, to, function () {
+      closing = false;
+      finishClose(fromPop);
+    });
   }
 
   function syncHash() {
@@ -284,6 +500,17 @@
     wheel.stretch = size.stretch;
     wheel.maxScale = size.maxScale;
     wheel.minScale = size.minScale;
+    if (openId) {
+      var held = lifted;
+      if (held) wheel.holdCard(null);
+      wheel.measure();
+      wheel.render();
+      if (held) {
+        wheel.holdCard(held);
+        settleLifted();
+      }
+      return;
+    }
     wheel.measure();
     wheel.render();
   });
