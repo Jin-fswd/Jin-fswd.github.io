@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jin-fswd.github.io/sitemap.xml
