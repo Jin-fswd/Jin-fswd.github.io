@@ -33,12 +33,13 @@ window.I18N = {
     msuArch1: "The browser loads the Next.js app and calls its API routes.",
     msuArch2: "Kinde handles login, callback, and logout.",
     msuArch3:
-      "Stripe Checkout creates payment sessions; webhooks record the result.",
+      "Stripe Checkout creates payment sessions; webhooks report the result back to the app.",
     msuArch4: "Course images upload to Google Cloud Storage.",
     msuArch5:
-      "Drizzle reads and writes course, quiz, certificate, and payment data in PostgreSQL.",
+      "Next.js reads and writes course, quiz, certificate, and payment data in PostgreSQL through Drizzle.",
     workTitle: "Other projects",
-    workLede: "Smaller work, kept in proportion to the MSU platform.",
+    workLede:
+      "A bookmark manager and a team guide for new web development students.",
     bookKicker: "Bookmark manager",
     bookBody:
       "A bookmark manager with tags, categories, and public or private bookmarks. React and TypeScript on the front end; Bun, Hono, Drizzle, and PostgreSQL on the back end, with Kinde login.",
@@ -93,7 +94,7 @@ window.I18N = {
     archGcs: "Cloud Storage",
     archDrizzle: "via Drizzle",
     archDesc:
-      "Browser talks to Next.js. Next.js uses Kinde for login, Stripe for payments, Google Cloud Storage for files, and Drizzle to reach PostgreSQL.",
+      "The browser talks to Next.js. Next.js uses Kinde for login, Stripe for payments, and Google Cloud Storage for files. Stripe webhooks report payment results back to Next.js. Next.js reads and writes PostgreSQL through Drizzle.",
   },
   ko: {
     skip: "본문으로 건너뛰기",
@@ -128,12 +129,13 @@ window.I18N = {
     msuArch1: "브라우저는 Next.js 앱을 불러오고 API 라우트를 호출합니다.",
     msuArch2: "Kinde가 로그인, 콜백, 로그아웃을 처리합니다.",
     msuArch3:
-      "Stripe Checkout이 결제 세션을 만들고, 웹훅이 결과를 기록합니다.",
+      "Stripe Checkout이 결제 세션을 만들고, 웹훅이 결과를 앱으로 돌려보냅니다.",
     msuArch4: "강의 이미지는 Google Cloud Storage에 업로드됩니다.",
     msuArch5:
-      "Drizzle이 PostgreSQL에서 강의, 퀴즈, 수료증, 결제 데이터를 읽고 씁니다.",
+      "Next.js는 Drizzle을 통해 PostgreSQL에서 강의, 퀴즈, 수료증, 결제 데이터를 읽고 씁니다.",
     workTitle: "다른 작업",
-    workLede: "MSU 플랫폼보다 작게 소개하는 작업입니다.",
+    workLede:
+      "북마크 관리자와 웹 개발을 시작하는 학생을 위한 팀 가이드입니다.",
     bookKicker: "북마크 관리자",
     bookBody:
       "태그와 카테고리, 공개·비공개 설정을 지원하는 북마크 관리자입니다. 프론트엔드는 React와 TypeScript, 백엔드는 Bun, Hono, Drizzle, PostgreSQL이며 Kinde로 로그인합니다.",
@@ -186,6 +188,6 @@ window.I18N = {
     archGcs: "Cloud Storage",
     archDrizzle: "Drizzle 사용",
     archDesc:
-      "브라우저는 Next.js와 통신합니다. Next.js는 로그인에 Kinde, 결제에 Stripe, 파일에 Google Cloud Storage, 데이터에 Drizzle과 PostgreSQL을 사용합니다.",
+      "브라우저는 Next.js와 통신합니다. Next.js는 로그인에 Kinde, 결제에 Stripe, 파일에 Google Cloud Storage를 사용합니다. Stripe 웹훅은 결제 결과를 Next.js로 돌려보냅니다. Next.js는 Drizzle을 통해 PostgreSQL을 읽고 씁니다.",
   },
 };

@@ -209,50 +209,51 @@
             <h3 id="arch-title" data-i18n="msuArchTitle">Architecture</h3>
             <svg
               class="arch-svg"
-              viewBox="0 0 920 280"
+              viewBox="0 0 920 340"
               role="img"
               aria-labelledby="arch-title arch-desc"
             >
               <title id="arch-desc" data-i18n="archDesc">
-                Browser talks to Next.js. Next.js uses Kinde for login, Stripe for payments, Google Cloud Storage for files, and Drizzle to reach PostgreSQL.
+                The browser talks to Next.js. Next.js uses Kinde for login, Stripe for payments, and Google Cloud Storage for files. Stripe webhooks report payment results back to Next.js. Next.js reads and writes PostgreSQL through Drizzle.
               </title>
               <defs>
                 <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
                   <path d="M0 0 L8 4 L0 8 Z" fill="#d4923a" />
                 </marker>
               </defs>
-              <rect x="20" y="100" width="140" height="72" rx="12" fill="#1e1a15" stroke="#d4923a" />
-              <text x="90" y="142" text-anchor="middle" fill="#f4ecdf" font-size="16" data-i18n="archBrowser">Browser</text>
+              <rect x="20" y="78" width="140" height="72" rx="12" fill="#1e1a15" stroke="#d4923a" />
+              <text x="90" y="120" text-anchor="middle" fill="#f4ecdf" font-size="16" data-i18n="archBrowser">Browser</text>
 
-              <rect x="230" y="78" width="200" height="116" rx="14" fill="#241c14" stroke="#f4ecdf" />
-              <text x="330" y="128" text-anchor="middle" fill="#f4ecdf" font-size="16">Next.js</text>
-              <text x="330" y="152" text-anchor="middle" fill="#d8cbb6" font-size="13" data-i18n="archNext">pages + API routes</text>
+              <rect x="210" y="56" width="210" height="116" rx="14" fill="#241c14" stroke="#f4ecdf" />
+              <text x="315" y="106" text-anchor="middle" fill="#f4ecdf" font-size="16">Next.js</text>
+              <text x="315" y="130" text-anchor="middle" fill="#d8cbb6" font-size="13" data-i18n="archNext">pages + API routes</text>
 
-              <rect x="510" y="18" width="180" height="56" rx="12" fill="#1e1a15" stroke="#6f7d66" />
-              <text x="600" y="52" text-anchor="middle" fill="#f4ecdf" font-size="15" data-i18n="archKinde">Kinde login</text>
+              <rect x="520" y="16" width="190" height="52" rx="12" fill="#1e1a15" stroke="#6f7d66" />
+              <text x="615" y="48" text-anchor="middle" fill="#f4ecdf" font-size="15" data-i18n="archKinde">Kinde login</text>
 
-              <rect x="510" y="110" width="180" height="56" rx="12" fill="#1e1a15" stroke="#6f7d66" />
-              <text x="600" y="144" text-anchor="middle" fill="#f4ecdf" font-size="15">Stripe</text>
+              <rect x="520" y="88" width="190" height="52" rx="12" fill="#1e1a15" stroke="#6f7d66" />
+              <text x="615" y="120" text-anchor="middle" fill="#f4ecdf" font-size="15">Stripe</text>
 
-              <rect x="510" y="202" width="180" height="56" rx="12" fill="#1e1a15" stroke="#6f7d66" />
-              <text x="600" y="236" text-anchor="middle" fill="#f4ecdf" font-size="15" data-i18n="archGcs">Cloud Storage</text>
+              <rect x="520" y="160" width="190" height="52" rx="12" fill="#1e1a15" stroke="#6f7d66" />
+              <text x="615" y="192" text-anchor="middle" fill="#f4ecdf" font-size="15" data-i18n="archGcs">Cloud Storage</text>
 
-              <rect x="740" y="100" width="160" height="72" rx="12" fill="#1e1a15" stroke="#c2412d" />
-              <text x="820" y="132" text-anchor="middle" fill="#f4ecdf" font-size="15">PostgreSQL</text>
-              <text x="820" y="154" text-anchor="middle" fill="#d8cbb6" font-size="12" data-i18n="archDrizzle">via Drizzle</text>
+              <rect x="210" y="236" width="210" height="72" rx="12" fill="#1e1a15" stroke="#c2412d" />
+              <text x="315" y="266" text-anchor="middle" fill="#f4ecdf" font-size="15">PostgreSQL</text>
+              <text x="315" y="288" text-anchor="middle" fill="#d8cbb6" font-size="12" data-i18n="archDrizzle">via Drizzle</text>
 
-              <line x1="160" y1="136" x2="226" y2="136" stroke="#d4923a" stroke-width="2" marker-end="url(#arrow)" />
-              <line x1="430" y1="110" x2="506" y2="50" stroke="#d4923a" stroke-width="2" marker-end="url(#arrow)" />
-              <line x1="430" y1="136" x2="506" y2="138" stroke="#d4923a" stroke-width="2" marker-end="url(#arrow)" />
-              <line x1="430" y1="162" x2="506" y2="226" stroke="#d4923a" stroke-width="2" marker-end="url(#arrow)" />
-              <line x1="690" y1="138" x2="736" y2="136" stroke="#d4923a" stroke-width="2" marker-end="url(#arrow)" />
+              <line x1="160" y1="114" x2="206" y2="114" stroke="#d4923a" stroke-width="2" marker-end="url(#arrow)" />
+              <line x1="420" y1="78" x2="516" y2="42" stroke="#d4923a" stroke-width="2" marker-end="url(#arrow)" />
+              <line x1="420" y1="108" x2="516" y2="108" stroke="#d4923a" stroke-width="2" marker-end="url(#arrow)" />
+              <line x1="520" y1="128" x2="424" y2="128" stroke="#d4923a" stroke-width="2" marker-end="url(#arrow)" />
+              <line x1="420" y1="148" x2="516" y2="186" stroke="#d4923a" stroke-width="2" marker-end="url(#arrow)" />
+              <line x1="315" y1="172" x2="315" y2="232" stroke="#d4923a" stroke-width="2" marker-end="url(#arrow)" />
             </svg>
             <ol class="arch-fallback">
               <li data-i18n="msuArch1">The browser loads the Next.js app and calls its API routes.</li>
               <li data-i18n="msuArch2">Kinde handles login, callback, and logout.</li>
-              <li data-i18n="msuArch3">Stripe Checkout creates payment sessions; webhooks record the result.</li>
+              <li data-i18n="msuArch3">Stripe Checkout creates payment sessions; webhooks report the result back to the app.</li>
               <li data-i18n="msuArch4">Course images upload to Google Cloud Storage.</li>
-              <li data-i18n="msuArch5">Drizzle reads and writes course, quiz, certificate, and payment data in PostgreSQL.</li>
+              <li data-i18n="msuArch5">Next.js reads and writes course, quiz, certificate, and payment data in PostgreSQL through Drizzle.</li>
             </ol>
           </figure>
         </div>
@@ -261,7 +262,7 @@
       <section class="work wrap" id="work" aria-labelledby="work-title">
         <h2 id="work-title" data-i18n="workTitle">Other projects</h2>
         <p class="section-lede" data-i18n="workLede">
-          Smaller work, kept in proportion to the MSU platform.
+          A bookmark manager and a team guide for new web development students.
         </p>
         <div class="project-grid">
           <article class="project-card">
