@@ -138,6 +138,47 @@ html[lang="ko"] { word-break: keep-all; overflow-wrap: break-word; }
   width: 228px;
   height: 336px;
 }
+.spin-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 44%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.58rem;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: rgba(16, 22, 20, 0.86);
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 140ms ease;
+}
+.spin-cue::before,
+.spin-cue::after {
+  font-size: 0.86rem;
+  letter-spacing: 0;
+  line-height: 1;
+}
+.spin-cue::before { content: "←"; }
+.spin-cue::after { content: "→"; }
+@media (hover: hover) and (pointer: fine) {
+  .wheel-card[data-featured="true"]:hover .spin-cue,
+  .wheel-card[data-featured="true"]:focus-visible .spin-cue {
+    opacity: 1;
+  }
+}
+body.detail-open .spin-cue,
+.wheel-card.is-lifted .spin-cue {
+  opacity: 0;
+}
 body.detail-open .wheel-card:not(.is-lifted) {
   z-index: 1 !important;
 }
@@ -398,6 +439,11 @@ body.detail-settled .detail-copy {
   .wheel-card[data-featured="true"] {
     width: var(--card-featured-w, 182px);
     height: var(--card-featured-h, 262px);
+  }
+  .spin-cue {
+    bottom: 48%;
+    font-size: 0.66rem;
+    padding: 0.18rem 0.48rem;
   }
   .face-art { height: 52%; }
   .face-title { font-size: 1.18rem; }

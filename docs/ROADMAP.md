@@ -13,7 +13,7 @@ One small improvement per day. Each item is independent and worth a single commi
 - [x] Keep phone detail card text from clipping
 - [x] Show the architecture diagram on phones
 - [x] Keep the close button reachable while a phone detail scrolls
-- [ ] Add a visible “spin” affordance on the first card hover
+- [x] Add a visible “spin” affordance on the first card hover
 - [ ] Announce the front card name to screen readers after a spin
 - [ ] Add Korean accessible names for cloned wheel cards
 - [ ] Add a hash for the closed wheel state

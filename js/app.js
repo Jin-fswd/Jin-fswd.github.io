@@ -91,6 +91,14 @@
       if (!template) return;
       card.innerHTML = "";
       card.appendChild(template.content.cloneNode(true));
+      if (card.getAttribute("data-featured") === "true") {
+        var cue = document.createElement("span");
+        cue.className = "spin-cue";
+        cue.setAttribute("aria-hidden", "true");
+        cue.setAttribute("data-i18n", "spinCue");
+        cue.textContent = t("spinCue", "Spin");
+        card.appendChild(cue);
+      }
       translateTree(card);
     });
   }
