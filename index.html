@@ -33,7 +33,7 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=20261224p6" />
+    <link rel="stylesheet" href="css/styles.css?v=20261225p8" />
   </head>
   <body>
     <a class="skip-link" href="#project-list" data-i18n="skip">Skip to projects</a>
@@ -244,6 +244,37 @@
             <line x1="420" y1="148" x2="516" y2="186" stroke="#e2b15a" stroke-width="2" marker-end="url(#arrow)" />
             <line x1="315" y1="172" x2="315" y2="232" stroke="#e2b15a" stroke-width="2" marker-end="url(#arrow)" />
           </svg>
+          <svg class="arch-phone" viewBox="0 0 340 300" role="img" aria-labelledby="arch-title arch-desc-phone">
+            <title id="arch-desc-phone" data-i18n="archDesc">
+              The browser talks to Next.js. Next.js uses Kinde for login, Stripe for payments, and Google Cloud Storage for files. Stripe webhooks report payment results back to Next.js. Next.js reads and writes PostgreSQL through Drizzle.
+            </title>
+            <defs>
+              <marker id="arrow-phone" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                <path d="M0 0 L8 4 L0 8 Z" fill="#e2b15a" />
+              </marker>
+            </defs>
+            <rect x="4" y="50" width="68" height="48" rx="10" fill="#18211d" stroke="#e2b15a" />
+            <text x="38" y="79" text-anchor="middle" fill="#f4efe4" font-size="12" data-i18n="archBrowser">Browser</text>
+            <rect x="88" y="34" width="116" height="78" rx="12" fill="#1f6a52" stroke="#f4efe4" />
+            <text x="146" y="66" text-anchor="middle" fill="#f4efe4" font-size="15">Next.js</text>
+            <text class="arch-phone-next" x="146" y="88" text-anchor="middle" fill="#d8cbb6" font-size="10" data-i18n="archNext">pages + API routes</text>
+            <rect x="252" y="8" width="84" height="38" rx="10" fill="#18211d" stroke="#7dbaa4" />
+            <text x="294" y="32" text-anchor="middle" fill="#f4efe4" font-size="11" data-i18n="archKinde">Kinde login</text>
+            <rect x="252" y="64" width="84" height="38" rx="10" fill="#18211d" stroke="#7dbaa4" />
+            <text x="294" y="88" text-anchor="middle" fill="#f4efe4" font-size="13">Stripe</text>
+            <rect x="252" y="136" width="84" height="38" rx="10" fill="#18211d" stroke="#7dbaa4" />
+            <text x="294" y="160" text-anchor="middle" fill="#f4efe4" font-size="11" data-i18n="archGcs">Cloud Storage</text>
+            <rect x="88" y="196" width="116" height="68" rx="12" fill="#18211d" stroke="#e2b15a" />
+            <text x="146" y="224" text-anchor="middle" fill="#f4efe4" font-size="14">PostgreSQL</text>
+            <text x="146" y="244" text-anchor="middle" fill="#d8cbb6" font-size="12" data-i18n="archDrizzle">via Drizzle</text>
+            <line x1="72" y1="74" x2="84" y2="74" stroke="#e2b15a" stroke-width="2" marker-end="url(#arrow-phone)" />
+            <line x1="204" y1="50" x2="248" y2="27" stroke="#e2b15a" stroke-width="2" marker-end="url(#arrow-phone)" />
+            <line x1="204" y1="68" x2="248" y2="76" stroke="#e2b15a" stroke-width="2" marker-end="url(#arrow-phone)" />
+            <line x1="252" y1="92" x2="208" y2="84" stroke="#e2b15a" stroke-width="2" marker-end="url(#arrow-phone)" />
+            <text class="arch-phone-webhook" x="228" y="108" text-anchor="middle" fill="#d8cbb6" font-size="10" data-i18n="archWebhook">webhook</text>
+            <line x1="196" y1="112" x2="248" y2="150" stroke="#e2b15a" stroke-width="2" marker-end="url(#arrow-phone)" />
+            <line x1="146" y1="112" x2="146" y2="192" stroke="#e2b15a" stroke-width="2" marker-end="url(#arrow-phone)" />
+          </svg>
           <ol class="arch-fallback">
             <li data-i18n="msuArch1">The browser loads the Next.js app and calls its API routes.</li>
             <li data-i18n="msuArch2">Kinde handles login, callback, and logout.</li>
@@ -318,9 +349,9 @@
       <p class="detail-actions" id="about-links"></p>
     </template>
 
-    <script src="js/config.js?v=20261224p6"></script>
-    <script src="js/i18n.js?v=20261224p6"></script>
-    <script src="js/cm-rotate.js?v=20261224p6"></script>
-    <script src="js/app.js?v=20261224p6"></script>
+    <script src="js/config.js?v=20261225p8"></script>
+    <script src="js/i18n.js?v=20261225p8"></script>
+    <script src="js/cm-rotate.js?v=20261225p8"></script>
+    <script src="js/app.js?v=20261225p8"></script>
   </body>
 </html>

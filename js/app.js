@@ -126,16 +126,65 @@
   function metrics() {
     var mobile = window.innerWidth < 720;
     var short = !mobile && window.innerHeight < 800;
+    if (mobile) {
+      var vw = window.innerWidth;
+      var vh = window.innerHeight;
+      var cardWidth = Math.round(Math.min(172, Math.max(140, vw * 0.41)));
+      var cardHeight = Math.round(Math.min(vh * 0.34, cardWidth * 1.52));
+      var featuredWidth = Math.round(cardWidth * 1.2);
+      var featuredHeight = Math.round(Math.min(vh * 0.4, cardHeight * 1.16));
+      var root = document.documentElement;
+      root.style.setProperty("--card-w", cardWidth + "px");
+      root.style.setProperty("--card-h", cardHeight + "px");
+      root.style.setProperty("--card-featured-w", featuredWidth + "px");
+      root.style.setProperty("--card-featured-h", featuredHeight + "px");
+      return {
+        cardWidth: cardWidth,
+        cardHeight: cardHeight,
+        yOffset: 0,
+        radius: Math.round(Math.min(vh * 0.7, vw * 1.55)),
+        stretch: 0.42,
+        maxScale: 1.04,
+        minScale: 0.78,
+        gap: 30
+      };
+    }
     return {
-      cardWidth: mobile ? 148 : short ? 176 : 200,
-      cardHeight: mobile ? 222 : short ? 264 : 300,
-      yOffset: mobile ? -70 : 10,
-      radius: mobile ? 430 : short ? 300 : 340,
-      stretch: mobile ? 1.22 : short ? 1.7 : 1.85,
-      maxScale: mobile ? 1.02 : short ? 1.16 : 1.22,
-      minScale: mobile ? 0.7 : 0.72,
+      cardWidth: short ? 176 : 200,
+      cardHeight: short ? 264 : 300,
+      yOffset: 10,
+      radius: short ? 300 : 340,
+      stretch: short ? 1.7 : 1.85,
+      maxScale: short ? 1.16 : 1.22,
+      minScale: 0.72,
       gap: 30
     };
+  }
+
+  function fitPhoneWheel() {
+    if (!wheel || window.innerWidth >= 720) return;
+    var hint = document.querySelector(".hint");
+    var featured = wheelEl.querySelector('.wheel-card[data-featured="true"]');
+    if (!hint || !featured) return;
+    wheel.measure();
+    var wheelRect = wheelEl.getBoundingClientRect();
+    var gap = Math.max(12, Math.round(window.innerHeight * 0.016));
+    var desiredTop = hint.getBoundingClientRect().bottom + gap;
+    var visualH = featured.offsetHeight * wheel.maxScale * 1.08;
+    var desiredTopRel = desiredTop - wheelRect.top;
+    var peek = window.innerHeight - 36;
+    for (var pass = 0; pass < 8; pass++) {
+      wheel.yOffset = Math.round(desiredTopRel - wheelEl.clientHeight + wheel.radius + visualH / 2);
+      wheel.measure();
+      wheel.render();
+      var lowestTop = -Infinity;
+      wheel.cards.forEach(function (card) {
+        if (card.style.visibility === "hidden") return;
+        lowestTop = Math.max(lowestTop, card.getBoundingClientRect().top);
+      });
+      if (lowestTop === -Infinity || lowestTop <= peek + 10) break;
+      wheel.radius = Math.max(180, wheel.radius - 28);
+    }
   }
 
   function startWheel() {
@@ -156,6 +205,7 @@
       onOpen: openProject
     });
     wheel.bringToFront("msu");
+    fitPhoneWheel();
     updateFrontLabel();
   }
 
@@ -500,6 +550,7 @@
     wheel.stretch = size.stretch;
     wheel.maxScale = size.maxScale;
     wheel.minScale = size.minScale;
+    fitPhoneWheel();
     if (openId) {
       var held = lifted;
       if (held) wheel.holdCard(null);
