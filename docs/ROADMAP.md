@@ -14,7 +14,7 @@ One small improvement per day. Each item is independent and worth a single commi
 - [x] Show the architecture diagram on phones
 - [x] Keep the close button reachable while a phone detail scrolls
 - [x] Add a visible “spin” affordance on the first card hover
-- [ ] Announce the front card name to screen readers after a spin
+- [x] Announce the front card name to screen readers after a spin
 - [ ] Add Korean accessible names for cloned wheel cards
 - [ ] Add a hash for the closed wheel state
 - [ ] Support Home and End to jump to the first and last project
