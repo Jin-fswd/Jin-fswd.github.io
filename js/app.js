@@ -17,6 +17,7 @@
   var detailPanel = document.querySelector(".detail-panel");
   var closeBtn = document.getElementById("detail-close");
   var frontLabel = document.getElementById("front-label");
+  var frontStatus = document.getElementById("front-status");
   var langButtons = document.querySelectorAll(".lang-btn");
   var wheel = null;
   var openId = null;
@@ -210,18 +211,35 @@
       maxScale: size.maxScale,
       minScale: size.minScale,
       reducedMotion: reduced,
-      onOpen: openProject
+      onOpen: openProject,
+      onSettle: announceFrontCard
     });
     wheel.bringToFront("msu");
     fitPhoneWheel();
     updateFrontLabel();
   }
 
-  function updateFrontLabel() {
-    if (!wheel || !frontLabel) return;
+  function frontCardName() {
+    if (!wheel) return "";
     var slot = wheel.frontCardIndex();
     var card = wheel.cards[slot];
-    frontLabel.textContent = projectTitle(card.getAttribute("data-project"));
+    return projectTitle(card.getAttribute("data-project"));
+  }
+
+  function updateFrontLabel() {
+    if (!frontLabel) return;
+    var name = frontCardName();
+    if (name) frontLabel.textContent = name;
+  }
+
+  function announceFrontCard() {
+    if (!frontStatus) return;
+    var name = frontCardName();
+    if (!name) return;
+    frontStatus.textContent = "";
+    window.requestAnimationFrame(function () {
+      frontStatus.textContent = name;
+    });
   }
 
   function fillDetail(id) {

@@ -49,6 +49,7 @@
     this.minScale = options.minScale == null ? 0.6 : options.minScale;
     this.reducedMotion = !!options.reducedMotion;
     this.onOpen = options.onOpen || function () {};
+    this.onSettle = options.onSettle || function () {};
     this.rotation = options.rotation || 0;
     this.velocity = 0;
     this.dragging = false;
@@ -63,6 +64,7 @@
     this.heldCard = null;
     this.snapping = false;
     this.snapTarget = null;
+    this.awaitingSettle = false;
     this.bound = {};
     this.slotCount = this.cards.length;
     if (!options.gap && this.slotCount) {
@@ -128,11 +130,26 @@
       this.velocity = 0;
       this.snapping = false;
       this.snapTarget = null;
+      this.awaitingSettle = false;
     }
   };
 
   CardWheel.prototype.holdCard = function (card) {
     this.heldCard = card || null;
+  };
+
+  CardWheel.prototype.markUserSpin = function () {
+    this.awaitingSettle = true;
+  };
+
+  CardWheel.prototype.maybeSettle = function () {
+    if (!this.awaitingSettle) return;
+    if (this.paused || this.dragging) return;
+    if (Math.abs(this.velocity) > 0.02) return;
+    if (this.snapping) return;
+    if (Math.abs(this.nearestTurn()) > 0.4) return;
+    this.awaitingSettle = false;
+    this.onSettle();
   };
 
   CardWheel.prototype.setReducedMotion = function (value) {
@@ -258,6 +275,7 @@
     this.velocity = this.reducedMotion ? 0 : (step * 0.18 * 16) / dt;
     this.lastX = event.clientX;
     this.lastTime = now;
+    this.markUserSpin();
     this.render();
   };
 
@@ -285,8 +303,10 @@
     this.snapTarget = null;
     this.rotation = wrapAngle(this.rotation + delta * 0.08);
     this.velocity = this.reducedMotion ? 0 : delta * 0.02;
+    this.markUserSpin();
     this.render();
     if (this.reducedMotion) this.snapToNearest(false);
+    this.maybeSettle();
   };
 
   CardWheel.prototype.onKey = function (event) {
@@ -294,9 +314,13 @@
     if (event.key === "ArrowRight") {
       event.preventDefault();
       this.spinBy(this.gap);
+      this.markUserSpin();
+      this.maybeSettle();
     } else if (event.key === "ArrowLeft") {
       event.preventDefault();
       this.spinBy(-this.gap);
+      this.markUserSpin();
+      this.maybeSettle();
     } else if (event.key === "Enter" || event.key === " ") {
       var target = event.target.closest("[data-project]");
       if (!target && event.target === this.container) {
@@ -336,6 +360,7 @@
     } else if (!this.dragging) {
       this.velocity = 0;
     }
+    this.maybeSettle();
     this.raf = window.requestAnimationFrame(this.loop);
   };
 
