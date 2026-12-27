@@ -384,6 +384,62 @@
       }
       this.place(card, angle);
     }
+    this.syncExposedCards();
+  };
+
+  CardWheel.prototype.frontDelta = function (card) {
+    var angle = Number(card.dataset.angle || 270);
+    var delta = Math.abs(angle - 270);
+    if (delta > 180) delta = 360 - delta;
+    return delta;
+  };
+
+  CardWheel.prototype.syncExposedCards = function () {
+    var chosen = {};
+    var i;
+    var card;
+    var id;
+    var delta;
+    var copy;
+    var current;
+
+    for (i = 0; i < this.cards.length; i++) {
+      card = this.cards[i];
+      if (card === this.heldCard) continue;
+      if (card.style.visibility === "hidden") continue;
+      id = card.getAttribute("data-project");
+      delta = this.frontDelta(card);
+      copy = card.getAttribute("data-copy");
+      current = chosen[id];
+      if (!current || delta < current.delta - 0.5 || (Math.abs(delta - current.delta) <= 0.5 && copy === "0")) {
+        chosen[id] = { card: card, delta: delta, copy: copy };
+      }
+    }
+
+    for (i = 0; i < this.cards.length; i++) {
+      card = this.cards[i];
+      if (card === this.heldCard) continue;
+      id = card.getAttribute("data-project");
+      if (chosen[id] && chosen[id].card === card) {
+        card.removeAttribute("aria-hidden");
+        card.tabIndex = 0;
+      } else {
+        card.setAttribute("aria-hidden", "true");
+        card.tabIndex = -1;
+      }
+    }
+  };
+
+  CardWheel.prototype.exposedCard = function (projectId) {
+    for (var i = 0; i < this.cards.length; i++) {
+      var card = this.cards[i];
+      if (card.getAttribute("data-project") !== projectId) continue;
+      if (card === this.heldCard) continue;
+      if (card.getAttribute("aria-hidden") === "true") continue;
+      if (card.style.visibility === "hidden") continue;
+      return card;
+    }
+    return null;
   };
 
   CardWheel.prototype.place = function (card, angle) {
