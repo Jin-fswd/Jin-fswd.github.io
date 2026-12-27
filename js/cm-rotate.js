@@ -103,6 +103,9 @@
     this.bound.key = function (event) {
       self.onKey(event);
     };
+    this.bound.drag = function (event) {
+      event.preventDefault();
+    };
 
     this.container.addEventListener("pointerdown", this.bound.down);
     window.addEventListener("pointermove", this.bound.move);
@@ -111,6 +114,7 @@
     this.container.addEventListener("wheel", this.bound.wheel, { passive: false });
     window.addEventListener("resize", this.bound.resize);
     this.container.addEventListener("keydown", this.bound.key);
+    this.container.addEventListener("dragstart", this.bound.drag);
   };
 
   CardWheel.prototype.destroy = function () {
@@ -122,6 +126,7 @@
     this.container.removeEventListener("wheel", this.bound.wheel);
     window.removeEventListener("resize", this.bound.resize);
     this.container.removeEventListener("keydown", this.bound.key);
+    this.container.removeEventListener("dragstart", this.bound.drag);
   };
 
   CardWheel.prototype.setPaused = function (paused) {

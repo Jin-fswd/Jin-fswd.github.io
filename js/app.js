@@ -100,6 +100,9 @@
         cue.textContent = t("spinCue", "Spin");
         card.appendChild(cue);
       }
+      card.querySelectorAll("img").forEach(function (img) {
+        img.setAttribute("draggable", "false");
+      });
       translateTree(card);
     });
   }
@@ -250,6 +253,9 @@
     detailCopy.appendChild(template.content.cloneNode(true));
     detailCard.innerHTML = "";
     detailCard.appendChild(face.content.cloneNode(true));
+    detailCard.querySelectorAll("img").forEach(function (img) {
+      img.setAttribute("draggable", "false");
+    });
     translateTree(detailCopy);
     translateTree(detailCard);
     detailPanel.classList.toggle("is-wide", id === "msu");

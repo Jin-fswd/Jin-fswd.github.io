@@ -133,6 +133,8 @@ html[lang="ko"] { word-break: keep-all; overflow-wrap: break-word; }
   background: transparent;
   transform-origin: center center;
   cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .wheel-card[data-featured="true"] {
   width: 228px;
@@ -207,6 +209,11 @@ body.detail-open .wheel-card:not(.is-lifted) {
   height: 58%;
   object-fit: cover;
   background: rgba(0, 0, 0, 0.18);
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+.wheel-card .face-art {
+  pointer-events: none;
 }
 .face-copy {
   display: flex;
