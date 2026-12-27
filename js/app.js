@@ -411,10 +411,6 @@
     card.style.height = "";
     card.style.left = "";
     card.style.top = "";
-    if (card.getAttribute("data-copy") === "0") {
-      card.removeAttribute("aria-hidden");
-      card.tabIndex = 0;
-    }
     lifted = null;
     if (wheel) {
       wheel.holdCard(null);
@@ -496,9 +492,11 @@
       else history.replaceState({}, "", location.pathname + location.search);
     }
     var focusTarget = lastFocus;
-    if (focusTarget && focusTarget.getAttribute && focusTarget.getAttribute("data-copy") !== "0") {
+    if (focusTarget && focusTarget.getAttribute) {
       var id = focusTarget.getAttribute("data-project");
-      focusTarget = document.querySelector('.wheel-card[data-project="' + id + '"][data-copy="0"]') || focusTarget;
+      if (id && wheel && wheel.exposedCard) {
+        focusTarget = wheel.exposedCard(id) || focusTarget;
+      }
     }
     if (focusTarget && focusTarget.focus) focusTarget.focus();
     else if (wheelEl) wheelEl.focus();
