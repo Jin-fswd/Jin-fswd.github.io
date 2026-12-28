@@ -28,6 +28,7 @@
   var motionFrame = 0;
   var currentPose = null;
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var WHEEL_HASH = "home";
 
   document.documentElement.classList.add("js");
 
@@ -243,6 +244,30 @@
     window.requestAnimationFrame(function () {
       frontStatus.textContent = name;
     });
+  }
+
+  function hashId() {
+    return (location.hash || "").replace("#", "");
+  }
+
+  function isCardHash(id) {
+    return !!(id && document.getElementById("detail-" + id));
+  }
+
+  function wheelUrl() {
+    return location.pathname + location.search + "#" + WHEEL_HASH;
+  }
+
+  function rememberWheelHash() {
+    if (hashId() === WHEEL_HASH) {
+      if (!history.state || !history.state.wheel) {
+        history.replaceState({ wheel: true }, "", wheelUrl());
+      }
+      return;
+    }
+    if (!hashId()) {
+      history.replaceState({ wheel: true }, "", wheelUrl());
+    }
   }
 
   function fillDetail(id) {
@@ -493,9 +518,9 @@
       wheel.render();
       wheel.snapToNearest(!reduced);
     }
-    if (!fromPop && location.hash) {
+    if (!fromPop && hashId() !== WHEEL_HASH) {
       if (history.state && history.state.card) history.back();
-      else history.replaceState({}, "", location.pathname + location.search);
+      else history.replaceState({ wheel: true }, "", wheelUrl());
     }
     var focusTarget = lastFocus;
     if (focusTarget && focusTarget.getAttribute) {
@@ -532,8 +557,8 @@
   }
 
   function syncHash() {
-    var id = (location.hash || "").replace("#", "");
-    if (id && document.getElementById("detail-" + id)) openProject(id);
+    var id = hashId();
+    if (isCardHash(id)) openProject(id);
     else if (openId) closeProject(true);
   }
 
@@ -605,6 +630,7 @@
   buildCards();
   applyLang(lang());
   startWheel();
+  rememberWheelHash();
   syncHash();
 
   window.setInterval(updateFrontLabel, 200);
