@@ -4,7 +4,7 @@ Personal site for [https://jin-fswd.github.io/](https://jin-fswd.github.io/).
 
 Plain HTML, CSS, and JavaScript. GitHub Pages can serve it from the root of `main` with no build step.
 
-The first screen is a spinning wheel of project cards. Drag, scroll, or use the arrow keys to turn it. Open a card for details.
+The first screen is a spinning wheel of project cards. Drag, scroll, or use the arrow keys to turn it. Home and End jump to the first and last project. Open a card for details.
 
 ## Local preview
 
