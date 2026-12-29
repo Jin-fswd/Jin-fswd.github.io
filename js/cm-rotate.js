@@ -221,6 +221,24 @@
     this.render();
   };
 
+  CardWheel.prototype.edgeProjectId = function (last) {
+    var ids = [];
+    for (var i = 0; i < this.cards.length; i++) {
+      var id = this.projectId(i);
+      if (id && ids.indexOf(id) === -1) ids.push(id);
+    }
+    if (!ids.length) return "";
+    return last ? ids[ids.length - 1] : ids[0];
+  };
+
+  CardWheel.prototype.jumpToProject = function (projectId) {
+    if (!projectId) return;
+    this.velocity = 0;
+    this.snapping = false;
+    this.snapTarget = null;
+    this.bringToFront(projectId);
+  };
+
   CardWheel.prototype.projectId = function (cardIndex) {
     var card = this.cards[cardIndex];
     return card ? card.getAttribute("data-project") : "";
@@ -325,6 +343,15 @@
       event.preventDefault();
       this.spinBy(-this.gap);
       this.markUserSpin();
+      this.maybeSettle();
+    } else if (event.key === "Home" || event.key === "End") {
+      event.preventDefault();
+      var edgeId = this.edgeProjectId(event.key === "End");
+      if (!edgeId) return;
+      this.jumpToProject(edgeId);
+      this.markUserSpin();
+      var exposed = this.exposedCard(edgeId);
+      if (exposed) exposed.focus();
       this.maybeSettle();
     } else if (event.key === "Enter" || event.key === " ") {
       var target = event.target.closest("[data-project]");
