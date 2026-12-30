@@ -1,6 +1,7 @@
 window.I18N = {
   en: {
     skip: "Skip to projects",
+    skipMsu: "Skip to MSU card",
     name: "Hyung jin (Jin) Ahn",
     role: "Full-stack developer",
     stageTitle: "Jin’s portfolio",
@@ -76,6 +77,7 @@ window.I18N = {
   },
   ko: {
     skip: "프로젝트로 건너뛰기",
+    skipMsu: "MSU 카드로 건너뛰기",
     name: "안형진",
     role: "풀스택 개발자",
     stageTitle: "Jin의 포트폴리오",

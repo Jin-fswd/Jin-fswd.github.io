@@ -19,6 +19,7 @@
   var frontLabel = document.getElementById("front-label");
   var frontStatus = document.getElementById("front-status");
   var langButtons = document.querySelectorAll(".lang-btn");
+  var skipMsu = document.getElementById("skip-msu");
   var wheel = null;
   var openId = null;
   var lastFocus = null;
@@ -244,6 +245,23 @@
     window.requestAnimationFrame(function () {
       frontStatus.textContent = name;
     });
+  }
+
+  function focusMsuCard() {
+    if (openId) return;
+    if (wheel) {
+      wheel.jumpToProject("msu");
+      wheel.markUserSpin();
+      var exposed = wheel.exposedCard("msu");
+      if (exposed) exposed.focus();
+      else if (wheelEl) wheelEl.focus();
+      wheel.maybeSettle();
+      return;
+    }
+    var plain = document.getElementById("plain-msu");
+    if (!plain) return;
+    if (!plain.hasAttribute("tabindex")) plain.setAttribute("tabindex", "-1");
+    plain.focus();
   }
 
   function hashId() {
@@ -593,6 +611,13 @@
       applyLang(button.getAttribute("data-lang"));
     });
   });
+
+  if (skipMsu) {
+    skipMsu.addEventListener("click", function (event) {
+      event.preventDefault();
+      focusMsuCard();
+    });
+  }
 
   window.addEventListener("popstate", syncHash);
   window.addEventListener("resize", function () {

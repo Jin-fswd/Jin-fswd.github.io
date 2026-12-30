@@ -18,7 +18,7 @@ One small improvement per day. Each item is independent and worth a single commi
 - [x] Add Korean accessible names for cloned wheel cards
 - [x] Add a hash for the closed wheel state
 - [x] Support Home and End to jump to the first and last project
-- [ ] Add a skip control that focuses the MSU card
+- [x] Add a skip control that focuses the MSU card
 - [ ] Increase tap targets on the language toggle for phones
 - [ ] Tune wheel radius separately for short laptop screens
 - [ ] Keep the front-card label from covering the lowest visible card
