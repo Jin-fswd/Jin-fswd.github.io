@@ -430,6 +430,18 @@ body.detail-settled .detail-copy {
 
 @media (max-width: 720px) {
   .topbar { padding: 0.7rem 0.9rem 0.1rem; }
+  .lang-toggle {
+    flex-shrink: 0;
+    padding: 0.15rem;
+  }
+  .lang-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.85rem;
+  }
   .stage { min-height: calc(100svh - 3.8rem); }
   .stage-copy { padding-top: 0.15rem; }
   .stage-copy h1 { font-size: 1.7rem; }
