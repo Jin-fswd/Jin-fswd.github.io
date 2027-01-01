@@ -35,6 +35,7 @@
   var FRICTION = 0.93;
   var COAST_END = 0.14;
   var SNAP_EASE = 0.22;
+  var COAST_SNAP_STEP = 0.28;
   var MAX_FRAME_MS = 40;
 
   function wrapIndex(index, total) {
@@ -80,6 +81,7 @@
     this.heldCard = null;
     this.snapping = false;
     this.snapTarget = null;
+    this.snapFromCoast = false;
     this.awaitingSettle = false;
     this.samples = [];
     this.lastMoveTime = 0;
@@ -156,6 +158,7 @@
       this.velocity = 0;
       this.snapping = false;
       this.snapTarget = null;
+      this.snapFromCoast = false;
       this.awaitingSettle = false;
       this.samples = [];
       this.wheeling = false;
@@ -221,10 +224,23 @@
       this.velocity = velocity;
       this.snapping = false;
       this.snapTarget = null;
+      this.snapFromCoast = false;
       return;
     }
     this.velocity = 0;
     this.snapToNearest(true);
+  };
+
+  CardWheel.prototype.coastSnapTurn = function () {
+    var remain = 0;
+    if (Math.abs(this.velocity) > 0.001) remain = this.velocity / (1 - FRICTION);
+    var saved = this.rotation;
+    this.rotation = wrapAngle(saved + remain);
+    var turn = remain + this.nearestTurn();
+    this.rotation = saved;
+    if (turn > 180) turn -= 360;
+    if (turn < -180) turn += 360;
+    return turn;
   };
 
   CardWheel.prototype.nearestTurn = function () {
@@ -236,11 +252,12 @@
     return turn;
   };
 
-  CardWheel.prototype.snapToNearest = function (animate) {
-    var turn = this.nearestTurn();
+  CardWheel.prototype.snapToNearest = function (animate, fromCoast) {
+    var turn = fromCoast ? this.coastSnapTurn() : this.nearestTurn();
     if (Math.abs(turn) < 0.05) {
       this.snapping = false;
       this.snapTarget = null;
+      this.snapFromCoast = false;
       return;
     }
     if (!animate || this.reducedMotion) {
@@ -248,10 +265,12 @@
       this.velocity = 0;
       this.snapping = false;
       this.snapTarget = null;
+      this.snapFromCoast = false;
       this.render();
       return;
     }
     this.snapping = true;
+    this.snapFromCoast = !!fromCoast;
     this.snapTarget = wrapAngle(this.rotation + turn);
   };
 
@@ -260,6 +279,7 @@
     this.velocity = 0;
     this.snapping = false;
     this.snapTarget = null;
+    this.snapFromCoast = false;
     this.samples = [];
     this.wheeling = false;
     this.render();
@@ -303,6 +323,7 @@
     this.velocity = 0;
     this.snapping = false;
     this.snapTarget = null;
+    this.snapFromCoast = false;
     this.samples = [];
     this.wheeling = false;
     this.bringToFront(projectId);
@@ -334,6 +355,7 @@
     this.dragging = true;
     this.snapping = false;
     this.snapTarget = null;
+    this.snapFromCoast = false;
     this.dragMoved = false;
     this.pointerId = event.pointerId;
     this.startX = this.lastX = event.clientX;
@@ -406,6 +428,7 @@
     event.preventDefault();
     this.snapping = false;
     this.snapTarget = null;
+    this.snapFromCoast = false;
     this.velocity = 0;
     var turn = delta * 0.08;
     var now = performance.now();
@@ -474,8 +497,8 @@
       this.render();
     } else if (!this.dragging && !this.paused && !this.wheeling) {
       if (Math.abs(this.velocity) > 0) {
+        if (!this.snapping) this.snapToNearest(!this.reducedMotion, true);
         this.velocity = 0;
-        if (!this.snapping) this.snapToNearest(!this.reducedMotion);
       } else {
         this.velocity = 0;
       }
@@ -488,9 +511,16 @@
           this.rotation = this.snapTarget;
           this.snapping = false;
           this.snapTarget = null;
+          this.snapFromCoast = false;
         } else {
           var ease = 1 - Math.pow(1 - SNAP_EASE, frames);
-          this.rotation = wrapAngle(this.rotation + delta * ease);
+          var step = delta * ease;
+          if (this.snapFromCoast) {
+            var maxStep = COAST_SNAP_STEP * frames;
+            if (step > maxStep) step = maxStep;
+            if (step < -maxStep) step = -maxStep;
+          }
+          this.rotation = wrapAngle(this.rotation + step);
         }
         this.render();
       } else if (!this.snapping) {
