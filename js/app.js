@@ -137,12 +137,18 @@
     refreshCardNames();
   }
 
+  function shortLaptopRadius(vh) {
+    // 300px fits short laptops around 720px tall and up. Below that, shrink
+    // the arc so the front card stays under the heading.
+    return Math.round(Math.max(210, Math.min(300, vh - 420)));
+  }
+
   function metrics() {
     var mobile = window.innerWidth < 720;
-    var short = !mobile && window.innerHeight < 800;
+    var vh = window.innerHeight;
+    var short = !mobile && vh < 800;
     if (mobile) {
       var vw = window.innerWidth;
-      var vh = window.innerHeight;
       var cardWidth = Math.round(Math.min(172, Math.max(140, vw * 0.41)));
       var cardHeight = Math.round(Math.min(vh * 0.34, cardWidth * 1.52));
       var featuredWidth = Math.round(cardWidth * 1.2);
@@ -167,7 +173,7 @@
       cardWidth: short ? 176 : 200,
       cardHeight: short ? 264 : 300,
       yOffset: 10,
-      radius: short ? 300 : 340,
+      radius: short ? shortLaptopRadius(vh) : 340,
       stretch: short ? 1.7 : 1.85,
       maxScale: short ? 1.16 : 1.22,
       minScale: 0.72,
