@@ -26,6 +26,19 @@
   "use strict";
 
   var PI = Math.PI / 180;
+  var FRAME_MS = 16;
+  var SAMPLE_WINDOW_MS = 90;
+  var PAUSE_MS = 80;
+  var WHEEL_IDLE_MS = 90;
+  var FLING_THRESHOLD = 0.72;
+  var MAX_VELOCITY = 8;
+  var FRICTION = 0.93;
+  var COAST_END = 0.14;
+  var SNAP_EASE = 0.22;
+  var MAGNET_SPEED = 0.95;
+  var MAGNET_PULL = 0.08;
+  var COAST_SNAP_MS = 340;
+  var MAX_FRAME_MS = 40;
 
   function wrapIndex(index, total) {
     if (!total) return 0;
@@ -34,6 +47,12 @@
 
   function wrapAngle(angle) {
     return ((angle % 360) + 360) % 360;
+  }
+
+  function clampVelocity(value) {
+    if (value > MAX_VELOCITY) return MAX_VELOCITY;
+    if (value < -MAX_VELOCITY) return -MAX_VELOCITY;
+    return value;
   }
 
   function CardWheel(options) {
@@ -64,7 +83,16 @@
     this.heldCard = null;
     this.snapping = false;
     this.snapTarget = null;
+    this.snapFromCoast = false;
+    this.snapFrom = 0;
+    this.snapDelta = 0;
+    this.snapStart = 0;
     this.awaitingSettle = false;
+    this.samples = [];
+    this.lastMoveTime = 0;
+    this.wheeling = false;
+    this.lastWheelTime = 0;
+    this.lastFrame = 0;
     this.bound = {};
     this.slotCount = this.cards.length;
     if (!options.gap && this.slotCount) {
@@ -135,7 +163,10 @@
       this.velocity = 0;
       this.snapping = false;
       this.snapTarget = null;
+      this.snapFromCoast = false;
       this.awaitingSettle = false;
+      this.samples = [];
+      this.wheeling = false;
     }
   };
 
@@ -149,7 +180,7 @@
 
   CardWheel.prototype.maybeSettle = function () {
     if (!this.awaitingSettle) return;
-    if (this.paused || this.dragging) return;
+    if (this.paused || this.dragging || this.wheeling) return;
     if (Math.abs(this.velocity) > 0.02) return;
     if (this.snapping) return;
     if (Math.abs(this.nearestTurn()) > 0.4) return;
@@ -159,7 +190,62 @@
 
   CardWheel.prototype.setReducedMotion = function (value) {
     this.reducedMotion = !!value;
-    if (this.reducedMotion) this.velocity = 0;
+    if (this.reducedMotion) {
+      this.velocity = 0;
+      this.samples = [];
+      this.wheeling = false;
+    }
+  };
+
+  CardWheel.prototype.recordSample = function (degrees, now) {
+    this.samples.push({ t: now, deg: degrees });
+    this.lastMoveTime = now;
+    var cutoff = now - SAMPLE_WINDOW_MS;
+    while (this.samples.length && this.samples[0].t < cutoff) this.samples.shift();
+  };
+
+  CardWheel.prototype.measureReleaseVelocity = function (endTime) {
+    var windowStart = endTime - SAMPLE_WINDOW_MS;
+    var total = 0;
+    var i;
+    for (i = 0; i < this.samples.length; i++) {
+      if (this.samples[i].t >= windowStart && this.samples[i].t <= endTime) {
+        total += this.samples[i].deg;
+      }
+    }
+    return clampVelocity((total / SAMPLE_WINDOW_MS) * FRAME_MS);
+  };
+
+  CardWheel.prototype.releaseSpin = function (velocity) {
+    this.samples = [];
+    this.wheeling = false;
+    if (this.reducedMotion) {
+      this.velocity = 0;
+      this.snapToNearest(false);
+      return;
+    }
+    velocity = clampVelocity(velocity || 0);
+    if (Math.abs(velocity) >= FLING_THRESHOLD) {
+      this.velocity = velocity;
+      this.snapping = false;
+      this.snapTarget = null;
+      this.snapFromCoast = false;
+      return;
+    }
+    this.velocity = 0;
+    this.snapToNearest(true);
+  };
+
+  CardWheel.prototype.coastSnapTurn = function () {
+    var remain = 0;
+    if (Math.abs(this.velocity) > 0.001) remain = this.velocity / (1 - FRICTION);
+    var saved = this.rotation;
+    this.rotation = wrapAngle(saved + remain);
+    var turn = remain + this.nearestTurn();
+    this.rotation = saved;
+    if (turn > 180) turn -= 360;
+    if (turn < -180) turn += 360;
+    return turn;
   };
 
   CardWheel.prototype.nearestTurn = function () {
@@ -171,11 +257,12 @@
     return turn;
   };
 
-  CardWheel.prototype.snapToNearest = function (animate) {
-    var turn = this.nearestTurn();
+  CardWheel.prototype.snapToNearest = function (animate, fromCoast) {
+    var turn = fromCoast ? this.coastSnapTurn() : this.nearestTurn();
     if (Math.abs(turn) < 0.05) {
       this.snapping = false;
       this.snapTarget = null;
+      this.snapFromCoast = false;
       return;
     }
     if (!animate || this.reducedMotion) {
@@ -183,10 +270,15 @@
       this.velocity = 0;
       this.snapping = false;
       this.snapTarget = null;
+      this.snapFromCoast = false;
       this.render();
       return;
     }
     this.snapping = true;
+    this.snapFromCoast = !!fromCoast;
+    this.snapFrom = this.rotation;
+    this.snapDelta = turn;
+    this.snapStart = performance.now() - FRAME_MS;
     this.snapTarget = wrapAngle(this.rotation + turn);
   };
 
@@ -195,6 +287,9 @@
     this.velocity = 0;
     this.snapping = false;
     this.snapTarget = null;
+    this.snapFromCoast = false;
+    this.samples = [];
+    this.wheeling = false;
     this.render();
   };
 
@@ -236,6 +331,9 @@
     this.velocity = 0;
     this.snapping = false;
     this.snapTarget = null;
+    this.snapFromCoast = false;
+    this.samples = [];
+    this.wheeling = false;
     this.bringToFront(projectId);
   };
 
@@ -265,12 +363,15 @@
     this.dragging = true;
     this.snapping = false;
     this.snapTarget = null;
+    this.snapFromCoast = false;
     this.dragMoved = false;
     this.pointerId = event.pointerId;
     this.startX = this.lastX = event.clientX;
     this.startY = event.clientY;
     this.lastTime = performance.now();
     this.velocity = 0;
+    this.samples = [];
+    this.wheeling = false;
     this.axis = null;
   };
 
@@ -293,9 +394,10 @@
     this.dragMoved = true;
     var now = performance.now();
     var step = event.clientX - this.lastX;
-    var dt = Math.max(16, now - this.lastTime);
-    this.rotation = wrapAngle(this.rotation + step * 0.18);
-    this.velocity = this.reducedMotion ? 0 : (step * 0.18 * 16) / dt;
+    var turn = step * 0.18;
+    this.rotation = wrapAngle(this.rotation + turn);
+    if (!this.reducedMotion) this.recordSample(turn, now);
+    this.velocity = 0;
     this.lastX = event.clientX;
     this.lastTime = now;
     this.markUserSpin();
@@ -314,6 +416,16 @@
       window.setTimeout(function () {
         self.suppressClick = false;
       }, 0);
+      var now = performance.now();
+      var velocity = 0;
+      if (!this.reducedMotion && this.lastMoveTime && now - this.lastMoveTime <= PAUSE_MS) {
+        velocity = this.measureReleaseVelocity(now);
+      }
+      this.releaseSpin(velocity);
+    } else {
+      this.samples = [];
+      this.velocity = 0;
+      if (Math.abs(this.nearestTurn()) > 0.4) this.snapToNearest(!this.reducedMotion);
     }
   };
 
@@ -324,12 +436,23 @@
     event.preventDefault();
     this.snapping = false;
     this.snapTarget = null;
-    this.rotation = wrapAngle(this.rotation + delta * 0.08);
-    this.velocity = this.reducedMotion ? 0 : delta * 0.02;
+    this.snapFromCoast = false;
+    this.velocity = 0;
+    var turn = delta * 0.08;
+    var now = performance.now();
+    this.rotation = wrapAngle(this.rotation + turn);
     this.markUserSpin();
     this.render();
-    if (this.reducedMotion) this.snapToNearest(false);
-    this.maybeSettle();
+    if (this.reducedMotion) {
+      this.samples = [];
+      this.wheeling = false;
+      this.snapToNearest(false);
+      this.maybeSettle();
+      return;
+    }
+    this.recordSample(turn, now);
+    this.wheeling = true;
+    this.lastWheelTime = now;
   };
 
   CardWheel.prototype.onKey = function (event) {
@@ -365,13 +488,35 @@
     }
   };
 
-  CardWheel.prototype.loop = function () {
-    if (!this.paused && !this.dragging && Math.abs(this.velocity) > 0.02) {
-      this.rotation = wrapAngle(this.rotation + this.velocity);
-      this.velocity *= this.reducedMotion ? 0 : 0.95;
+  CardWheel.prototype.loop = function (now) {
+    var dt = this.lastFrame ? now - this.lastFrame : FRAME_MS;
+    if (dt > MAX_FRAME_MS) dt = MAX_FRAME_MS;
+    if (dt < 1) dt = 1;
+    this.lastFrame = now;
+    var frames = dt / FRAME_MS;
+
+    if (!this.paused && !this.dragging && this.wheeling && now - this.lastWheelTime >= WHEEL_IDLE_MS) {
+      this.releaseSpin(this.measureReleaseVelocity(this.lastWheelTime));
+    }
+
+    if (!this.paused && !this.dragging && !this.wheeling && Math.abs(this.velocity) > COAST_END) {
+      this.rotation = wrapAngle(this.rotation + this.velocity * frames);
+      this.velocity *= this.reducedMotion ? 0 : Math.pow(FRICTION, frames);
+      if (!this.reducedMotion && Math.abs(this.velocity) < MAGNET_SPEED) {
+        var pull = this.coastSnapTurn() * MAGNET_PULL * frames;
+        var maxPull = 0.1 * frames;
+        if (pull > maxPull) pull = maxPull;
+        if (pull < -maxPull) pull = -maxPull;
+        this.rotation = wrapAngle(this.rotation + pull);
+      }
       this.render();
-    } else if (!this.dragging && !this.paused) {
-      this.velocity = 0;
+    } else if (!this.dragging && !this.paused && !this.wheeling) {
+      if (Math.abs(this.velocity) > 0) {
+        if (!this.snapping) this.snapToNearest(!this.reducedMotion, true);
+        this.velocity = 0;
+      } else {
+        this.velocity = 0;
+      }
       if (this.snapping && this.snapTarget != null) {
         var current = this.rotation;
         var delta = this.snapTarget - current;
@@ -381,8 +526,20 @@
           this.rotation = this.snapTarget;
           this.snapping = false;
           this.snapTarget = null;
+          this.snapFromCoast = false;
+        } else if (this.snapFromCoast) {
+          var t = Math.min(1, (now - this.snapStart) / COAST_SNAP_MS);
+          var eased = 1 - Math.pow(1 - t, 3);
+          this.rotation = wrapAngle(this.snapFrom + this.snapDelta * eased);
+          if (t >= 1) {
+            this.rotation = this.snapTarget;
+            this.snapping = false;
+            this.snapTarget = null;
+            this.snapFromCoast = false;
+          }
         } else {
-          this.rotation = wrapAngle(this.rotation + delta * 0.22);
+          var ease = 1 - Math.pow(1 - SNAP_EASE, frames);
+          this.rotation = wrapAngle(this.rotation + delta * ease);
         }
         this.render();
       } else if (!this.snapping) {
