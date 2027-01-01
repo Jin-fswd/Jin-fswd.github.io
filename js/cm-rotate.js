@@ -35,7 +35,9 @@
   var FRICTION = 0.93;
   var COAST_END = 0.14;
   var SNAP_EASE = 0.22;
-  var COAST_SNAP_STEP = 0.28;
+  var MAGNET_SPEED = 0.95;
+  var MAGNET_PULL = 0.08;
+  var COAST_SNAP_MS = 340;
   var MAX_FRAME_MS = 40;
 
   function wrapIndex(index, total) {
@@ -82,6 +84,9 @@
     this.snapping = false;
     this.snapTarget = null;
     this.snapFromCoast = false;
+    this.snapFrom = 0;
+    this.snapDelta = 0;
+    this.snapStart = 0;
     this.awaitingSettle = false;
     this.samples = [];
     this.lastMoveTime = 0;
@@ -271,6 +276,9 @@
     }
     this.snapping = true;
     this.snapFromCoast = !!fromCoast;
+    this.snapFrom = this.rotation;
+    this.snapDelta = turn;
+    this.snapStart = performance.now() - FRAME_MS;
     this.snapTarget = wrapAngle(this.rotation + turn);
   };
 
@@ -494,6 +502,13 @@
     if (!this.paused && !this.dragging && !this.wheeling && Math.abs(this.velocity) > COAST_END) {
       this.rotation = wrapAngle(this.rotation + this.velocity * frames);
       this.velocity *= this.reducedMotion ? 0 : Math.pow(FRICTION, frames);
+      if (!this.reducedMotion && Math.abs(this.velocity) < MAGNET_SPEED) {
+        var pull = this.coastSnapTurn() * MAGNET_PULL * frames;
+        var maxPull = 0.1 * frames;
+        if (pull > maxPull) pull = maxPull;
+        if (pull < -maxPull) pull = -maxPull;
+        this.rotation = wrapAngle(this.rotation + pull);
+      }
       this.render();
     } else if (!this.dragging && !this.paused && !this.wheeling) {
       if (Math.abs(this.velocity) > 0) {
@@ -512,15 +527,19 @@
           this.snapping = false;
           this.snapTarget = null;
           this.snapFromCoast = false;
+        } else if (this.snapFromCoast) {
+          var t = Math.min(1, (now - this.snapStart) / COAST_SNAP_MS);
+          var eased = 1 - Math.pow(1 - t, 3);
+          this.rotation = wrapAngle(this.snapFrom + this.snapDelta * eased);
+          if (t >= 1) {
+            this.rotation = this.snapTarget;
+            this.snapping = false;
+            this.snapTarget = null;
+            this.snapFromCoast = false;
+          }
         } else {
           var ease = 1 - Math.pow(1 - SNAP_EASE, frames);
-          var step = delta * ease;
-          if (this.snapFromCoast) {
-            var maxStep = COAST_SNAP_STEP * frames;
-            if (step > maxStep) step = maxStep;
-            if (step < -maxStep) step = -maxStep;
-          }
-          this.rotation = wrapAngle(this.rotation + step);
+          this.rotation = wrapAngle(this.rotation + delta * ease);
         }
         this.render();
       } else if (!this.snapping) {
