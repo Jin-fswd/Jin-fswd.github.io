@@ -412,7 +412,6 @@
     this.samples = [];
     this.wheeling = false;
     this.axis = null;
-    this.capturePointer(event.pointerId);
   };
 
   CardWheel.prototype.onPointerMove = function (event) {
@@ -425,13 +424,13 @@
       this.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
       if (this.axis === "y") {
         this.dragging = false;
-        this.releasePointer(event.pointerId);
         return;
       }
     }
 
     if (this.axis !== "x") return;
     event.preventDefault();
+    if (!this.dragMoved) this.capturePointer(event.pointerId);
     this.dragMoved = true;
     var now = performance.now();
     var step = event.clientX - this.lastX;
