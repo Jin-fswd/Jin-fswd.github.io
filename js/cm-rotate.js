@@ -28,7 +28,13 @@
   var PI = Math.PI / 180;
   var FRAME_MS = 16;
   var SAMPLE_WINDOW_MS = 90;
+  var SAMPLE_KEEP_MS = 120;
   var PAUSE_MS = 80;
+  var MOUSE_SAMPLE_WINDOW_MS = 100;
+  var MOUSE_RECENT_MS = 50;
+  var MOUSE_PAUSE_MS = 200;
+  var MOUSE_STOP_MS = 250;
+  var MOUSE_NEAR_ZERO = 0.28;
   var WHEEL_IDLE_MS = 90;
   var FLING_THRESHOLD = 0.72;
   var MAX_VELOCITY = 8;
@@ -74,6 +80,7 @@
     this.dragging = false;
     this.dragMoved = false;
     this.pointerId = null;
+    this.pointerType = null;
     this.startX = 0;
     this.startY = 0;
     this.lastX = 0;
@@ -200,12 +207,13 @@
   CardWheel.prototype.recordSample = function (degrees, now) {
     this.samples.push({ t: now, deg: degrees });
     this.lastMoveTime = now;
-    var cutoff = now - SAMPLE_WINDOW_MS;
+    var cutoff = now - SAMPLE_KEEP_MS;
     while (this.samples.length && this.samples[0].t < cutoff) this.samples.shift();
   };
 
-  CardWheel.prototype.measureReleaseVelocity = function (endTime) {
-    var windowStart = endTime - SAMPLE_WINDOW_MS;
+  CardWheel.prototype.measureReleaseVelocity = function (endTime, windowMs) {
+    var span = windowMs || SAMPLE_WINDOW_MS;
+    var windowStart = endTime - span;
     var total = 0;
     var i;
     for (i = 0; i < this.samples.length; i++) {
@@ -213,7 +221,37 @@
         total += this.samples[i].deg;
       }
     }
-    return clampVelocity((total / SAMPLE_WINDOW_MS) * FRAME_MS);
+    return clampVelocity((total / span) * FRAME_MS);
+  };
+
+  CardWheel.prototype.isMouseLikePointer = function (pointerType) {
+    return pointerType === "mouse" || pointerType === "pen";
+  };
+
+  CardWheel.prototype.capturePointer = function (pointerId) {
+    if (!this.container.setPointerCapture) return;
+    try {
+      this.container.setPointerCapture(pointerId);
+    } catch (err) {}
+  };
+
+  CardWheel.prototype.releasePointer = function (pointerId) {
+    if (!this.container.releasePointerCapture) return;
+    try {
+      if (!this.container.hasPointerCapture || this.container.hasPointerCapture(pointerId)) {
+        this.container.releasePointerCapture(pointerId);
+      }
+    } catch (err) {}
+  };
+
+  CardWheel.prototype.mouseReleaseVelocity = function (now) {
+    if (!this.lastMoveTime) return 0;
+    var pause = now - this.lastMoveTime;
+    if (pause > MOUSE_STOP_MS) return 0;
+    var recent = this.measureReleaseVelocity(this.lastMoveTime, MOUSE_RECENT_MS);
+    if (Math.abs(recent) < MOUSE_NEAR_ZERO) return 0;
+    if (pause > MOUSE_PAUSE_MS && Math.abs(recent) < FLING_THRESHOLD) return 0;
+    return this.measureReleaseVelocity(this.lastMoveTime, MOUSE_SAMPLE_WINDOW_MS);
   };
 
   CardWheel.prototype.releaseSpin = function (velocity) {
@@ -366,6 +404,7 @@
     this.snapFromCoast = false;
     this.dragMoved = false;
     this.pointerId = event.pointerId;
+    this.pointerType = event.pointerType || "mouse";
     this.startX = this.lastX = event.clientX;
     this.startY = event.clientY;
     this.lastTime = performance.now();
@@ -373,6 +412,7 @@
     this.samples = [];
     this.wheeling = false;
     this.axis = null;
+    this.capturePointer(event.pointerId);
   };
 
   CardWheel.prototype.onPointerMove = function (event) {
@@ -385,6 +425,7 @@
       this.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
       if (this.axis === "y") {
         this.dragging = false;
+        this.releasePointer(event.pointerId);
         return;
       }
     }
@@ -407,8 +448,11 @@
   CardWheel.prototype.onPointerUp = function (event) {
     if (event.pointerId !== this.pointerId) return;
     var wasDrag = this.dragMoved;
+    var pointerType = this.pointerType || event.pointerType;
+    this.releasePointer(event.pointerId);
     this.dragging = false;
     this.pointerId = null;
+    this.pointerType = null;
     this.axis = null;
     if (wasDrag) {
       this.suppressClick = true;
@@ -418,8 +462,12 @@
       }, 0);
       var now = performance.now();
       var velocity = 0;
-      if (!this.reducedMotion && this.lastMoveTime && now - this.lastMoveTime <= PAUSE_MS) {
-        velocity = this.measureReleaseVelocity(now);
+      if (!this.reducedMotion && this.lastMoveTime) {
+        if (this.isMouseLikePointer(pointerType)) {
+          velocity = this.mouseReleaseVelocity(now);
+        } else if (now - this.lastMoveTime <= PAUSE_MS) {
+          velocity = this.measureReleaseVelocity(now);
+        }
       }
       this.releaseSpin(velocity);
     } else {
