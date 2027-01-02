@@ -20,7 +20,7 @@ One small improvement per day. Each item is independent and worth a single commi
 - [x] Support Home and End to jump to the first and last project
 - [x] Add a skip control that focuses the MSU card
 - [x] Increase tap targets on the language toggle for phones
-- [ ] Tune wheel radius separately for short laptop screens
+- [x] Tune wheel radius separately for short laptop screens
 - [ ] Keep the front-card label from covering the lowest visible card
 - [ ] Self-host the three webfonts
 - [ ] Add a 32×32 PNG favicon fallback
